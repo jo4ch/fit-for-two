@@ -1,0 +1,16 @@
+Use your image generation tool for this. This is a precise edit of the attached image, not a new picture.
+
+Change exactly one thing: the colour of the underwear. Every other pixel must come back identical, as if the image had not been touched.
+
+Keep all of this exactly the same:
+- The canvas: portrait 1024 x 1536, the same framing. Nothing moves, nothing is cropped, zoomed, rotated or re-centred.
+- The body: the same position, size, pose and outline, to the pixel. The same shoulders, arms, hands, fingers, waist, hips, legs, feet and toes, each in the same place and the same width. Each foot keeps its exact angle.
+- The face: the same face, unchanged in every detail: the same expression, eyes, eyebrows, nose, lips, jaw, skin texture, pores, freckles, stubble and shading. Do not redraw, retouch, beautify or "improve" it.
+- The hair: the same hairstyle, outline, strands, colour and highlights.
+- The skin: the same colour, tone, texture, muscle definition, veins and shading everywhere.
+- The light: the same direction, brightness, contrast and colour. No sharpening, smoothing, noise reduction, re-lighting or colour grading. Do not lighten the picture at all: the skin keeps its exact tone and brightness, not one shade lighter.
+- The backdrop: the same flat mid grey, exactly as dark as in the attached image, the same tone in every corner, with no floor, no shadow, no gradient and no vignette.
+
+The underwear keeps its exact shape, size, position, edges, folds and fit. Only its colour changes: bold diagonal stripes, alternating bright magenta and bright lime green, each stripe about two centimetres wide, running at 45 degrees and following the folds of the fabric. Plain flat colours. No logo, no text, no other pattern.
+
+If something other than the underwear's colour would change, leave it as it is. Output one image.

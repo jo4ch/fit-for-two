@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local image models: example outputs</title>
+<style>
+  :root { --bg:#121317; --panel:#1a1c21; --raise:#22252b; --line:#2d3037; --ink:#eef0f3; --ink-2:#c3c7ce; --dim:#8b909a; --on:#ff4fa3 }
+  * { box-sizing:border-box; margin:0 }
+  body { background:var(--bg); color:var(--ink-2); font:14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; padding:28px 22px 60px }
+  main { max-width:1180px; margin:0 auto }
+  h1 { color:var(--ink); font-size:24px; letter-spacing:-.02em; margin-bottom:6px }
+  h1 b { color:var(--on) }
+  h2 { color:var(--ink); font-size:18px; margin:38px 0 4px; letter-spacing:-.01em }
+  h3 { color:var(--ink); font-size:14px; margin:18px 0 8px }
+  p { max-width:820px; margin:6px 0 }
+  .lead { color:var(--dim) }
+  .tag { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:650; letter-spacing:.04em; vertical-align:middle }
+  .fits { background:rgba(52,199,120,.15); color:#6fe0a3 } .tight { background:rgba(240,170,60,.15); color:#f1bd68 } .no { background:rgba(255,90,90,.14); color:#ff8b8b }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start; margin-top:8px }
+  figure { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  figure img { display:block; width:100%; height:auto; background:#2a2d34 }
+  figcaption { padding:7px 10px 9px; font-size:12px; color:var(--dim) }
+  .wide figure { width:100% }
+  .inputs figure { width:118px } .result figure { width:300px }
+  .arrow { align-self:center; color:var(--dim); font-size:22px; padding:0 4px }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px; margin-top:8px }
+  table { border-collapse:collapse; margin-top:10px; font-size:13px; font-variant-numeric:tabular-nums }
+  th, td { text-align:left; padding:6px 14px 6px 0; border-bottom:1px solid var(--line) }
+  th { color:var(--dim); font-weight:600; font-size:12px }
+  td b { color:var(--ink) }
+  .note { margin-top:12px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--raise) }
+  a { color:#ff7fbd }
+  .src { font-size:12px; color:var(--dim); margin-top:6px }
+</style>
+</head>
+<body><main>
+<h1>Local image models for <b>Fit for Two</b>: what they produce</h1>
+<p class="lead">Example outputs published by each model's makers and by an independent try-on benchmark, for judging whether one could replace ChatGPT for the dressing step on a 16 GB Radeon RX 6950 XT. Pictures load from the original pages (linked under each section). None of these examples is our exact task: keep the figure pixel for pixel, then cut the item out. That needs our own test.</p>
+
+<h2>Independent benchmark: VTEdit-Bench (2026)</h2>
+<p>Open models only, scored on try-on tasks. "Shop to model" is our case: a product picture put on a person. Lower FID is closer to real photos; the last column averages each model's rank over five tasks (lower is better). ChatGPT's model is not in this test.</p>
+<table>
+  <tr><th>Model</th><th>Size</th><th>Shop to model (FID)</th><th>Average rank</th><th>On a 16 GB card</th></tr>
+  <tr><td><b>FLUX.2 [dev]</b></td><td>32B</td><td>10.88</td><td><b>2.2</b></td><td><span class="tag no">too big</span></td></tr>
+  <tr><td><b>Qwen-Image-Edit-2511</b></td><td>20B</td><td>9.53</td><td><b>3.0</b></td><td><span class="tag tight">quantised (GGUF), slow</span></td></tr>
+  <tr><td>FastFit (dedicated try-on)</td><td>small</td><td>9.56</td><td>4.8</td><td><span class="tag fits">fits</span></td></tr>
+  <tr><td>CatVTON / IDM-VTON (dedicated try-on)</td><td>small</td><td>10.82 / 7.40</td><td>5.4</td><td><span class="tag fits">fits</span></td></tr>
+  <tr><td><b>FLUX.2 [klein]</b></td><td>9B</td><td>11.92</td><td>5.6</td><td><span class="tag fits">fits</span></td></tr>
+</table>
+<div class="row wide"><figure><img loading="lazy" src="https://arxiv.org/html/2603.11734v2/figure/vis.png" alt=""><figcaption>Figure 7 of the paper: FLUX.2 and FLUX.2 [klein] on the same try-on tasks (garment pictures in, people wearing them out).</figcaption></figure></div>
+<div class="row wide"><figure><img loading="lazy" src="https://arxiv.org/html/2603.11734v2/figure/teaser.png" alt=""><figcaption>Figure 1: the tasks, and dedicated try-on models against general editing models.</figcaption></figure></div>
+<p class="src">Source: <a href="https://arxiv.org/html/2603.11734">VTEdit-Bench, arXiv 2603.11734</a></p>
+
+<h2>FLUX.2 (Black Forest Labs) <span class="tag no">dev 32B: too big</span> <span class="tag fits">klein 9B: fits</span></h2>
+<p>The makers' fashion guide. These were most likely made with their hosted FLUX.2 models, which are stronger than the open [klein] that would fit your card (compare the benchmark figure above).</p>
+<h3>Product picture to a person</h3>
+<div class="row"><div class="row inputs"><figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/f41f929d85560abe026eb5693ba0be102258e1a3-1800x2592.png?w=400" alt=""><figcaption>Input: jacket</figcaption></figure></div><span class="arrow">→</span><div class="row result"><figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/6dd39900da3912fd414536acf46581c75e354bf9-992x1440.png?w=600" alt=""><figcaption>Result: "the man is wearing the hooded jacket from image 1"</figcaption></figure></div></div>
+<h3>Whole outfit from six item pictures</h3>
+<div class="row"><div class="row inputs">
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/7feabf6fe8b13ad66b99aaa85389365ff9f762b4-1347x1941.webp?w=300" alt=""><figcaption>Jacket</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/2c440ffd03bdb8282414b8ad1155d2e37bab96c3-1801x2600.webp?w=300" alt=""><figcaption>Shirt</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/002aeb1a553d9b665b716005aec984383cdcba1a-1800x2592.webp?w=300" alt=""><figcaption>Jeans</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/37e4806e60f200a6d1e91c293e5d692cb959eba5-1801x2600.webp?w=300" alt=""><figcaption>Shoes</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/e2a93a31ba4a4c0562bd615881f1987419adab46-1801x2600.webp?w=300" alt=""><figcaption>Cap</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/393af3a74a9faebd93e2827bc91bfe39241198d5-800x1156.webp?w=300" alt=""><figcaption>Tie</figcaption></figure>
+</div><span class="arrow">→</span><div class="row result"><figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/73311a39cf82bcb121d8fb2997ecc1dead9fac7f-992x1440.png?w=600" alt=""><figcaption>Result</figcaption></figure></div></div>
+<h3>Five more items</h3>
+<div class="row"><div class="row inputs">
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/27fc7456c2f9522a70ce0f60185fb20e2b0571a6-1801x2600.webp?w=300" alt=""><figcaption>Jersey</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/a0a82ecc5bc1d9000480ee2f0fe5c00deb72cf2b-1801x2600.webp?w=300" alt=""><figcaption>Trousers</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/cc74b82bad2d75dbc938f1d1de6f98fecb1d162a-762x1100.webp?w=300" alt=""><figcaption>Beanie</figcaption></figure>
+  <figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/8b8f915bc81406d7c7d9bd29d17fa5c57482b5a4-1801x2600.webp?w=300" alt=""><figcaption>Sunglasses</figcaption></figure>
+</div><span class="arrow">→</span><div class="row result"><figure><img loading="lazy" src="https://cdn.sanity.io/images/2gpum2i6/production/c3e34d8be20888999ec0baa9d91b3da2dcec06aa-1440x2048.png?w=600" alt=""><figcaption>Result</figcaption></figure></div></div>
+<p class="src">Source: <a href="https://docs.bfl.ai/guides/usecases_editing_clothing_tryon">Black Forest Labs, Fashion use cases</a></p>
+
+<h2>Qwen-Image-Edit-2509 and 2511 (Alibaba) <span class="tag tight">20B: quantised to fit, slow</span></h2>
+<p>Open licence (Apache 2.0). Takes several pictures at once (person plus product). 2511 improves keeping a person the same between edits, which matters most for us.</p>
+<div class="grid2">
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2509/%E5%B9%BB%E7%81%AF%E7%89%8721.JPG" alt=""><figcaption>2509: person + object</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2509/%E5%B9%BB%E7%81%AF%E7%89%8723.JPG" alt=""><figcaption>2509: three pictures in</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2509/%E5%B9%BB%E7%81%AF%E7%89%8724.JPG" alt=""><figcaption>2509: three pictures in</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2509/%E5%B9%BB%E7%81%AF%E7%89%8725.JPG" alt=""><figcaption>2509: three pictures in</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2509/%E5%B9%BB%E7%81%AF%E7%89%872.JPG" alt=""><figcaption>2509: pose change keeping the person</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2511/%E5%B9%BB%E7%81%AF%E7%89%871.JPG" alt=""><figcaption>2511: character consistency</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2511/%E5%B9%BB%E7%81%AF%E7%89%872.JPG" alt=""><figcaption>2511: character consistency</figcaption></figure>
+  <figure><img loading="lazy" src="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/edit2511/%E5%B9%BB%E7%81%AF%E7%89%873.JPG" alt=""><figcaption>2511: character consistency</figcaption></figure>
+</div>
+<p class="src">Sources: <a href="https://huggingface.co/Qwen/Qwen-Image-Edit-2509">Qwen-Image-Edit-2509</a>, <a href="https://huggingface.co/Qwen/Qwen-Image-Edit-2511">Qwen-Image-Edit-2511</a></p>
+
+<h2>FASHN VTON v1.5 (dedicated try-on) <span class="tag fits">small: fits</span></h2>
+<p>Open licence (Apache 2.0). Made only for putting a garment on a person, so it keeps the person very well, but it covers clothes (tops, bottoms, one-pieces), not shoes, hats, glasses or jewellery.</p>
+<div class="row wide"><figure><img loading="lazy" src="https://static.fashn.ai/repositories/fashn-vton-v15/results/hero_collage.webp" alt=""><figcaption>Examples from the release</figcaption></figure></div>
+<div class="grid2">
+  <figure><img loading="lazy" src="https://static.fashn.ai/repositories/fashn-vton-v15/hero/concat_22.webp" alt=""><figcaption>Person and garment in, result out</figcaption></figure>
+  <figure><img loading="lazy" src="https://static.fashn.ai/website/posts/longline-top-q1qd1.webp" alt=""><figcaption>No mask needed</figcaption></figure>
+</div>
+<p class="src">Source: <a href="https://fashn.ai/blog/fashn-vton-1-5-open-source-release">FASHN VTON v1.5 release</a></p>
+
+<h2>Read</h2>
+<div class="note">
+  <p><b>Quality (from the benchmark, not by eye):</b> FLUX.2 [dev] ranks best but is too big for 16 GB; Qwen-Image-Edit-2511 ranks second and fits only quantised, which costs some quality and speed; FLUX.2 [klein] fits but ranks below several dedicated try-on models. The benchmark has no ChatGPT score to compare against, and none of these examples shows the person kept pixel for pixel, which our layers depend on.</p>
+  <p><b>Our method:</b> open models cannot return a transparent background, so the cut-out step would ask for a flat colour and the code would key it out (our rules allow that). Prompts would need adapting and testing with the same striped figures and item pictures.</p>
+  <p><b>Swimwear:</b> these run without OpenAI's moderation layer, so swimwear would not be refused.</p>
+  <p><b>Next step to know for sure:</b> run 10 of our items (including hats, a hoodie, heels and a swimsuit) through FLUX.2 [klein] and Qwen-Image-Edit-2511 on the PC and compare the previews with the ChatGPT layers.</p>
+</div>
+</main></body>
+</html>

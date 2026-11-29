@@ -1,0 +1,11 @@
+Open this folder (pipeline) in Codex. It reads AGENTS.md by itself.
+figures/ holds the striped copies the clothing is put on. display/ holds the normal figures the previews and the builder show.
+Start a new Codex chat for each run so it reads AGENTS.md again.
+
+HAT AND HOOD TEST (after the image limit resets). In a NEW Codex chat, paste:
+
+   Do jobs 11, 36, 61, 85 and 86 (all three steps), and jobs 13, 69 and 106 (keep work/JOB/1_worn.png, steps 2 and 3 only). No other jobs. Then run .venv/bin/python tools/sheet.py.
+
+NORMAL RUN. In a NEW Codex chat, paste:
+
+   Do the rest of the jobs, then run .venv/bin/python tools/sheet.py. If a job already has work/JOB/1_worn.png, keep it and do steps 2 and 3 only.

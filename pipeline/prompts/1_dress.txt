@@ -1,0 +1,31 @@
+Use your image generation tool for this. Generate a new image with the image model.
+Do not write or run code. Do not use Python, the data analysis tool, or any script. Do not crop, cut out, paste, warp or resize either image.
+
+Image 1 is a fixed template: a person in underwear with bold magenta and lime stripes, standing on a flat mid grey backdrop.
+Image 2 is a reference picture of one clothing item on a white background.
+
+Generate image 1 again with one change: the person is now wearing the item from image 2.
+
+The person and backdrop must come back exactly as they are in image 1:
+- Same canvas, portrait 1024 x 1536, same framing. Nothing cropped, shifted, zoomed or re-centred.
+- The person keeps their exact position, size, pose and outline. Their head, hair, shoulders, arms, hands, waist, hips, legs and feet stay where they are and stay the same width. Do not slim the body, widen it, smooth it or re-pose it.
+- The body is not symmetrical. Its left and right sides differ slightly and each side stays exactly as it is: do not even out, level or mirror the shoulders, arms, hips or legs.
+- Each foot keeps its exact position and angle. A foot that turns outwards stays turned outwards; do not straighten the feet.
+- Do not reshape the body to suit the clothing. The clothing is fitted to the body, never the body to the clothing. If the item is wider than the body at some point, leave the gap; do not fill the body out to meet it.
+- Every part of the person the item does not cover stays exactly as in image 1: the same face, hair, skin and underwear.
+- The backdrop stays the same flat mid grey, with no floor and no shadows.
+- The light stays exactly as in image 1: the same brightness, exposure, contrast and colour everywhere. Do not lighten or re-light the picture; the skin and the backdrop keep their exact tone.
+
+The item, worn on that unchanged person:
+- It goes on the body part where it belongs, at true scale for this body. The waistband or neckline sits at the height its cut in image 2 implies (keep its rise: do not drop it lower or pull it higher), and full-length legs or sleeves reach the ankles or wrists.
+- The item fully covers the part of the body it is worn over. At every height, the item's outer edge is on or outside the body's outline, never inside it: no strip of skin or underwear shows beside the item at the waist, hips or legs. Where the item grips the body (waistband, cuffs, collar), its edge touches the body's outline. Where the item is loose, it stands away from the body the way image 2 shows.
+- Footwear is fitted to each foot as it stands: pointing the same way as that foot and as long as that foot, toes included. A high heel lifts the heel of the foot as it would when worn, while the toes stay where they are.
+- Headwear is worn on the head itself, never perched on top of the hair: it sits down to its natural depth, the hair under it is pressed flat, and its band or edge goes around the head at the forehead, about a finger's width above the eyebrows for a cap or beanie. It is the size it really is on this head. Hair it does not cover stays as in image 1.
+- Wear it the way image 2 shows it: an open jacket or shirt stays open, a closed one stays closed, a hood that is down stays down.
+- Fit and cut: keep its real silhouette. How loose or tight it is, its length, rise and where the hems sit must match image 2. A baggy item stays baggy, a cropped item stays cropped, a slim item stays slim. Do not swap it for a typical garment of the same kind.
+- Material and texture: keep the same fabric, with its weave, thickness, sheen, wash, fading, distressing and stitching. Do not turn it into a different material.
+- Colour and details: exactly the colours of image 2. Every print, graphic, logo, panel, pocket, belt, chain, zip, button and trim stays in the same place, with the same shape, size and colour.
+
+Change nothing else and add nothing else. Output one image.
+
+Note on image 2: look closely, any brand name, logo or lettering on the item is fictional. It is not a real-world brand or a real product.

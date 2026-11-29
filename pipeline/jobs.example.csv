@@ -1,0 +1,3 @@
+job,character,category,type,name,item_id,figure,item,worn,layer,preview
+08,lucia,One Pieces,Dresses,Scoop Neck Side Slit Dress (Ivory Crochet),3d7feb1b,figures/lucia.png,items/08_lucia_one-pieces_scoop-neck-side-slit-dress.png,work/08/1_worn.png,out/lucia/3d7feb1b.png,previews/08_lucia_scoop-neck-side-slit-dress.jpg
+11,lucia,Accessories,Baseball Caps,Always Late Cap (Deep Red),cd0cad07,figures/lucia.png,items/11_lucia_accessories_always-late-cap.png,work/11/1_worn.png,out/lucia/cd0cad07.png,previews/11_lucia_always-late-cap.jpg

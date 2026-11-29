@@ -1,0 +1,31 @@
+# Secrets and local tooling
+.env
+.venv/
+__pycache__/
+.DS_Store
+.claude/*
+!.claude/launch.json
+
+# Superseded experiments, kept locally
+_archive/
+
+# Source images, item renders, map tiles and shop data are not redistributed
+assets/*
+!assets/README.md
+
+# Generated from the data above (scripts/classify_items.py, scripts/build_shops.py)
+web/slots.json
+web/shops.json
+
+# Pipeline inputs and outputs (images and per-run files)
+pipeline/.venv/
+pipeline/jobs.csv
+pipeline/refused.txt
+pipeline/figures/
+pipeline/display/
+pipeline/items/
+pipeline/work/
+pipeline/out/
+pipeline/previews/
+pipeline/compare/
+pipeline/for_chatgpt/*.png

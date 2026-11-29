@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit for Two | Outfit builder</title>
+<meta name="description" content="Dress Jason and Lucia in their real wardrobe, see the outfit on them, and plan the shopping trip.">
+<meta name="theme-color" content="#121317">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top"><a class="brand" href="./" aria-label="Fit for Two"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.6a1.9 1.9 0 1 1 1.9 1.9c-.8 0-1.9.4-1.9 1.5v.8l7 4.6c.9.6.5 2-.6 2H10.4" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/><path d="M10 7.6a1.9 1.9 0 1 1 1.9 1.9c-.8 0-1.9.4-1.9 1.5v.8l7.1 4.7c.9.6.5 2.1-.6 2.1H3.5c-1.1 0-1.5-1.5-.6-2.1L10 11.8" stroke="#fff" stroke-width="1.8"/></svg></span><span class="word">Fit<i> for </i><b>Two</b></span></a><span class="pill">Prototype</span>
+    <nav class="tools" aria-label="Tools">
+      <button id="looksbtn" class="tool" title="Saved looks"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 2.5h8v11L8 10.8 4 13.5z"/></svg><span class="lbl">Looks</span></button>
+      <button id="sharebtn" class="tool" title="Share this look" aria-haspopup="menu"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V2.5M5 5.2L8 2.3l3 2.9"/><path d="M3.5 8.5v4.2c0 .5.4.8.8.8h7.4c.4 0 .8-.3.8-.8V8.5"/></svg><span class="lbl">Share</span></button>
+      <button id="aboutbtn" class="tool icon" title="About" aria-label="About"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.3v3.9"/><circle cx="8" cy="4.9" r=".6" fill="currentColor"/></svg></button>
+      <div id="sharemenu" class="menu" role="menu" hidden>
+        <button data-act="link" role="menuitem">Copy link</button>
+        <button data-act="image" role="menuitem">Save image</button>
+        <button data-act="native" role="menuitem" hidden>Share…</button>
+      </div>
+    </nav>
+</header>
+
+  <section class="stagecol" id="stagecol" aria-label="Outfit preview">
+    <div id="stage"><div class="stage-load" aria-label="Loading"><span></span></div></div>
+    <div class="stagebar">
+      <div class="seg" id="view" role="group" aria-label="View"><button data-view="both">Both</button><button data-view="one">One</button></div>
+      <div class="right">
+        <button id="listbtn" class="listbtn" aria-pressed="false" disabled title="Shopping list for the outfits"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5.5h10l-.8 8.5H3.8z"/><path d="M5.8 7.5V4.6a2.2 2.2 0 014.4 0v2.9"/></svg><span class="lbl">Shopping list</span><span class="n"></span></button>
+        <button id="shadow" class="switch" aria-pressed="false"><i></i>Shadow</button>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="hint" class="hint" hidden><span>Pick clothes <b class="hint-where">on the right</b>, and tap a character to choose who you are dressing.</span><button aria-label="Dismiss">×</button></div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Wardrobe">
+    <div class="phead">
+      <div class="who" role="tablist" id="who" aria-label="Who you are dressing">
+        <button role="tab" data-who="jason"><span class="avatar"></span>Jason</button>
+        <button role="tab" data-who="lucia"><span class="avatar"></span>Lucia</button>
+      </div>
+      <button class="total" id="total" title="Shopping list for this outfit"></button>
+      <button id="clear">Clear all</button>
+    </div>
+    <div class="wearing">
+      <span class="label" id="wornlabel">Wearing</span>
+      <div id="worn" class="scroll-x"></div>
+    </div>
+    <div class="browse">
+      <div class="searchrow">
+        <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search"></label>
+        <button id="filterbtn" class="tool" aria-expanded="false" title="Sort and filter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M4.5 8h7M6.5 11.5h3"/></svg><span class="lbl">Filter</span><span class="badge" hidden></span></button>
+        <button id="surprise" class="tool" title="Surprise me: a random outfit from what is ready"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="2.6"/><circle cx="5.7" cy="5.7" r=".9" fill="currentColor"/><circle cx="10.3" cy="10.3" r=".9" fill="currentColor"/><circle cx="8" cy="8" r=".9" fill="currentColor"/></svg><span class="lbl">Surprise me</span></button>
+      </div>
+      <div id="filters" class="filters" hidden>
+        <div class="frow"><span class="flbl">Sort</span><div class="seg" id="fsort"><button data-v="rec">Recommended</button><button data-v="low">Lowest price</button><button data-v="high">Highest price</button></div></div>
+        <div class="frow"><span class="flbl">Price</span><div class="chips" id="fprice"><button data-v="0">Any</button><button data-v="50">Under $50</button><button data-v="100">Under $100</button><button data-v="250">Under $250</button><button data-v="500">Under $500</button></div></div>
+        <div class="frow"><span class="flbl">Shop</span><select id="fshop"><option value="">Any shop</option></select><button id="freset" class="linkbtn">Reset</button></div>
+      </div>
+      <nav id="cats" class="scroll-x" aria-label="Categories"></nav>
+      <nav id="kinds" class="scroll-x" aria-label="Kinds" hidden></nav>
+    </div>
+    <div id="items"><div class="grid skel" aria-hidden="true"><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div><div class="card"><span class="thumb"></span><span class="meta"><i></i><i></i></span></div></div></div>
+    <section id="detail" aria-label="Item details"></section>
+    <section id="list" aria-label="Shopping list"></section>
+    <section id="looks" aria-label="Saved looks"></section>
+  </aside>
+  <dialog id="about" aria-labelledby="abouth">
+    <h2 id="abouth">About Fit for Two</h2>
+    <p>Put together outfits for Jason and Lucia and see them on the characters, side by side at their real heights. Every item is shown on the figure as it would be worn; pick a character, choose clothes, then open the shopping list to see what it costs and the quickest way round the shops.</p>
+    <p>Items marked <em>Coming soon</em> are still being made.</p>
+    <p class="small">A free fan project. Not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA VI and related names and images are trademarks of their owners. Prices and shop locations come from community data and may change.</p>
+    <form method="dialog"><button class="btn primary">Close</button></form>
+  </dialog>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/map.js"></script>
+<script src="js/shopping-list.js"></script>
+<script src="js/share.js"></script>
+<script src="js/looks.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
