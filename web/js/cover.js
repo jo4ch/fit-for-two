@@ -8,7 +8,8 @@
 //   the gap between a sleeve and the body, while a sleeve carries on 30 px further down on that side (arms and long sleeves
 //   coming out of a short sleeve are left alone) and the body side carries on 12 px (a slanted hem a longer top hangs from).
 //   Layers under it also lose 6 px beyond its other side edges; the figure loses 6 px beyond the shoulders of a sleeved garment.
-//   Never in the front opening (a gap at the body's centre line) and never below the hem.
+//   Never in the front opening (a gap at the body's centre line) and never below the hem. A garment has a sleeve on a side
+//   only if it reaches past the body's side within 120 px below the armpit: a hem that flares past the hip is not a sleeve.
 // - Limbs: where a garment covers most (60%) of one of the figure's arms or legs in a row, and still does 16 px lower,
 //   the part of that arm or leg outside the garment's edges is hidden. Gaps inside the garment (a slit, mesh) stay.
 //   Bottoms, one-pieces and outfits do the same for the hips (the body run from the waistband to the crotch, at 85%).
@@ -110,7 +111,7 @@ function coverMask(j, who, body, limbs = '') {                          // canva
   const key = who + ':' + j.job + (body ? ':figure:' + limbs : '');
   return coverCache[key] || (coverCache[key] = Promise.all([loadImg(layerSrc(j)), bodyProfile(who)]).then(([im, P]) => {
     const { data: d, width: W, height: H } = pixelsOf(im), cx = BODY_CX[who], { L, R, top } = P;
-    const GROW = 6, BAND = 30, BELOW = 12, SLEEVE = 30, COV = .6, HIP_COV = .85, COV_BELOW = 16;
+    const GROW = 6, BAND = 30, BELOW = 12, SLEEVE = 30, SLEEVE_REACH = 120, COV = .6, HIP_COV = .85, COV_BELOW = 16;
     const on = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) on[i] = d[i * 4 + 3] > 100;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'), out = x.createImageData(W, H), m = out.data;
@@ -120,7 +121,7 @@ function coverMask(j, who, body, limbs = '') {                          // canva
     const sideOf = (r, y) => { const c0 = (r[0] + r[1]) / 2; return c0 < cx - L[y] ? 'L' : c0 > cx + R[y] ? 'R' : null; };   // a sleeve below the armpits
     const armRowL = new Uint8Array(H), armRowR = new Uint8Array(H);
     for (let y = top; y < H; y++) for (const r of rows[y]) { const sd = sideOf(r, y); if (sd === 'L') armRowL[y] = 1; else if (sd === 'R') armRowR[y] = 1; }
-    const hasL = armRowL.includes(1), hasR = armRowR.includes(1);
+    const near = a => a.subarray(top, top + SLEEVE_REACH).includes(1), hasL = near(armRowL), hasR = near(armRowR);   // a sleeve starts at the armpit; a hem flaring past the hip is not one
     const arm = (r, side, y) => y >= top ? sideOf(r, y) === side                                // above the armpits: a sleeved garment reaching past the body's side
       : side === 'L' ? hasL && r[0] < cx && r[0] < cx - L[y] : hasR && r[1] > cx && r[1] - 1 > cx + R[y];
     const sleeveOn = (side, y, k) => { const yy = Math.min(H - 1, y + k); return yy < top || (side === 'L' ? armRowL : armRowR)[yy] === 1; };
