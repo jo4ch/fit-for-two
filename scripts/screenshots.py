@@ -20,8 +20,9 @@ BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
             'google-chrome', 'chromium', 'chromium-browser']
 
 # The look shown in every shot (item ids, as in a share link), and the item whose "Sold at" map is shown.
-LOOK = {'jason': 'e6187f46.7394658e.46b43f79.617aea39.83a994a4.1decacf2', 'lucia': 'f72c361f.6393b674.7524728f.ea01734b.19508860'}
-DETAIL = ('jason', '1decacf2')
+LOOK = {'jason': 'a16f66bc.cbc90bf8.6e7f7bae.bc87e4ce.7394658e.614a7a58.46bbd13d',
+        'lucia': '161fe7d1.d7e4213a.deea2f5c.a8a35568.887bdc26.058d22f6.6692140d.25ac7b5a'}   # owner's pick, 2026-11-30 (with hairstyles)
+DETAIL = ('jason', '6e7f7bae')   # Crew Neck T-Shirt (Black), sold at 14 shops
 
 
 class WebSocket:

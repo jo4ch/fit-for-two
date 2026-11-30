@@ -8,7 +8,8 @@ An outfit builder for Jason and Lucia, the two leads of GTA VI. Pick items from 
 
 <img src="docs/images/phone.webp" alt="Phone layout" width="240" align="right">
 
-- **Outfits on the figures.** Every item is a fitted, transparent layer drawn for each character's body, stacked in wearing order: socks, shoes, bottoms, tops, jackets, accessories.
+- **Outfits on the figures.** Every item is a fitted, transparent layer drawn for each character's body, stacked in wearing order: socks, shoes, bottoms, tops, jackets, hair, accessories.
+- **Hairstyles.** Hairstyles from the game, made the same way on a short-haired copy of each character, so the hairline meets the face exactly. Long hair falls over a jacket collar and goes up inside a hat.
 - **Clothes that cover properly.** On screen, a jacket hides the T-shirt sleeves under it, long sleeves and trousers hide the arms and legs, a watch goes under a long sleeve, a cap hides the hair it presses down and a hood stays behind the jaw. All of it is computed in the browser from the layers themselves.
 - **Both or one.** Jason and Lucia side by side at their real heights, or one at a time, with an animated switch. Outfit changes crossfade only once every layer is ready, so half-built frames never show.
 - **Browse and filter.** Search, category and sub-category pills, sort, price and shop filters, and a "Surprise me" that dresses a character from what's available.
@@ -80,7 +81,7 @@ assets/              local only: item renders, figures, map tiles, shop icons
 
 ## Status
 
-A working prototype. The builder lists 402 items so far, 187 of them with finished layers; the data scripts already cover the full catalogue of 4,215 items, and layers are generated in batches.
+A working prototype. The builder lists 402 clothing items so far, 187 of them with finished layers, plus 12 hairstyles in a first test; the data scripts already cover the full catalogue of 4,215 items, and layers are generated in batches.
 
 Development was driven by a written spec and decision log ([docs/spec.md](docs/spec.md)): each approach tried (mannequin renders, a hosted open-weights model, local cut-out code) is recorded with why it was kept or dropped. The app and tooling were built with Claude Code; the layer generation runs in ChatGPT Codex.
 

@@ -69,7 +69,7 @@ function layerFilter(j, slot) {
 }
 
 function cardPic(j) {                                                   // finished items: their own cut-out (card thumbnail); others: the render
-  return `<img src="${j.ready ? j.cut : j.render}" alt="" loading="lazy" decoding="async">`;
+  return `<img src="${j.ready ? j.cut : j.render}"${j.ready && j.slot === 'hair' ? ' class="bust"' : ''} alt="" loading="lazy" decoding="async">`;   // a hair card is a bust
 }
 
 const $ = id => document.getElementById(id);

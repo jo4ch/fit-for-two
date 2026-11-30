@@ -3,11 +3,13 @@ usage: .venv/bin/python tools/manifest.py          rebuild out/manifest.json for
 (tools/preview.py updates the entry for its own job at the end, so Codex keeps it current.)
 
 out/manifest.json: {"layers": {"out/<who>/<id>.png": {"v": version, "box": [x0, y0, x1, y1], "thumb": "out/thumbs/<who>/<id>.webp"}}}
-- v: the layer file's modification time, used by the builder to fetch a new copy only when the layer changed;
+- v: the newer of the layer's and the card picture's modification times, so the builder fetches a new copy only when one changed;
 - box: where the item sits on the 1024 x 1536 canvas (pixels more than 10% opaque);
 - thumb: the card picture, the layer cut to its box and fitted into a 256 px transparent square (a preview, the layer file is unchanged).
-  Hair (jobs in hair_jobs.csv): the head and shoulders of the job's own figure wearing the hair, its flat backdrop made
-  transparent, since hair on its own does not read as a hairstyle."""
+  Hair (jobs in hair_jobs.csv): a bust of the job's own figure wearing the hair, its flat backdrop made transparent, since
+  hair on its own does not read as a hairstyle. Every hair card of a character has the same framing (the head the same
+  size, cut across the chest at the bottom edge, which the builder lines up with the card's bottom edge); only hair
+  that rises or spreads beyond the frame makes it bigger, upwards and sideways."""
 import csv, json, os
 import numpy as np
 from PIL import Image
@@ -39,10 +41,9 @@ def hair_card(im, box, job):                                       # the figure'
     a = np.where(np.isin(lab, list(edge)), 0, 255).astype(np.uint8)
     on.putalpha(Image.fromarray(a))
     cx, cy, d = FACE[job['character']]
-    x0, y0, x1, y1 = min(cx - 1.3 * d, box[0]), min(cy - 1.5 * d, box[1]), max(cx + 1.3 * d, box[2]), max(cy + 1.2 * d, min(box[3], cy + 1.8 * d))
-    side = max(x1 - x0, y1 - y0); mx = (x0 + x1) / 2
-    x0, x1 = mx - side / 2, mx + side / 2; y1 = y0 + side
-    return on.crop(tuple(int(round(v)) for v in (x0, y0, x1, y1)))
+    bottom, pad = cy + 1.25 * d, 0.12 * d                          # the chest line stays put; hair keeps a margin above and beside it
+    side = max(2.8 * d, bottom - (box[1] - pad), 2 * max(cx - (box[0] - pad), box[2] + pad - cx))
+    return on.crop(tuple(int(round(v)) for v in (cx - side / 2, bottom - side, cx + side / 2, bottom)))
 
 
 def entry(layer, job=None):
@@ -53,7 +54,7 @@ def entry(layer, job=None):
     thumb = 'out/thumbs/' + layer[len('out/'):].rsplit('.', 1)[0] + '.webp'
     card = hair_card(im, box, job) if job and job['category'] == 'Hair' else im.crop(box)
     os.makedirs(os.path.dirname(f'{ROOT}/{thumb}'), exist_ok=True); fit(card).save(f'{ROOT}/{thumb}', 'WEBP', quality=88, method=6)
-    return {'v': int(os.path.getmtime(src)), 'box': list(box), 'thumb': thumb}
+    return {'v': int(max(os.path.getmtime(src), os.path.getmtime(f'{ROOT}/{thumb}'))), 'box': list(box), 'thumb': thumb}   # a new card picture is fetched too
 
 
 def load():

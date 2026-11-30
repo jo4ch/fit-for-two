@@ -196,6 +196,8 @@ dialog#about form { display:flex; justify-content:flex-end; margin-top:6px }
 .card .thumb img { position:absolute; inset:8%; width:84%; height:84%; object-fit:contain; transition:transform .25s }
 /* a cut-out layer, placed so the garment's own outline fills the square (left/top/width set per item) */
 .card .thumb img.cut { inset:auto; height:auto; max-width:none; object-fit:fill }
+/* a hairstyle: the character's bust, cut across the chest, standing on the card's bottom edge */
+.card .thumb img.bust { inset:auto 0 0; width:100%; height:100%; object-fit:cover; object-position:50% 100%; transform-origin:50% 100% }
 .top .seg { margin-left:auto }
 .top .seg .lbl { padding:6px 4px 6px 8px; color:var(--dim); font-size:12px }
 .card .meta { display:flex; flex-direction:column; gap:3px; padding:9px 11px 11px }
@@ -238,6 +240,7 @@ dialog#about form { display:flex; justify-content:flex-end; margin-top:6px }
 .dhero { display:grid; grid-template-columns:84px minmax(0,1fr) auto; gap:14px; align-items:center; padding:10px 12px 10px 10px; border:1px solid var(--line); border-radius:12px; background:var(--raise) }
 .dhero .thumb { aspect-ratio:1; border-radius:9px; background:radial-gradient(120% 90% at 50% 35%, #777a81 0%, var(--tile) 55%, #5d6067 100%); display:grid; place-items:center; overflow:hidden }
 .dhero .thumb img { width:86%; height:86%; object-fit:contain }
+.dhero .thumb img.bust { width:100%; height:100%; object-fit:cover; object-position:50% 100% }
 .dhero h3 { font-size:15.5px; font-weight:700; line-height:1.25; letter-spacing:-.01em }
 .dhero .sub { color:var(--dim); font-size:12px; margin-top:2px }
 .dhero .price { font-size:18px; font-weight:700; margin-top:6px; font-variant-numeric:tabular-nums }

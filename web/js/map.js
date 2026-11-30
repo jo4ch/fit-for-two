@@ -228,7 +228,7 @@ function openDetail(j) {
   state.detail = j.job;
   const e = j.shop, d = $('detail');
   d.innerHTML = `<button class="back">${BACK}Back</button>
-    <div class="dhero"><div class="thumb"><img src="${j.thumb}" alt=""></div>
+    <div class="dhero"><div class="thumb"><img src="${j.thumb}"${j.ready && j.slot === 'hair' ? ' class="bust"' : ''} alt=""></div>
       <div><h3>${esc(j.base)}</h3><div class="sub">${esc(j.colour)}${j.colour ? ' · ' : ''}${esc(j.kind)}</div>
       <div class="price">${priceText(j) || '<small>No price listed</small>'}${e.price && e.price.length > 1 ? '<small>range</small>' : ''}</div></div>
       <button class="btn" id="dwear"></button></div>
