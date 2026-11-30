@@ -27,7 +27,7 @@ Three upper slots from `scripts/classify_items.py`: **top** (T-shirts, tanks, cr
 
 Whether each finished layer is worn open or closed can be read from the layer itself (a see-through gap at the body's centre line through the chest): all 20 T-shirts, 7 hoodies, 3 jerseys, 2 polos and 6 long sleeve tops read as closed; 6 of 14 shirts, 1 of 6 knits (the cardigan) and 17 of 20 jackets read as open.
 
-## Proposal
+## Proposal (built 2026-11-30, D48)
 
 1. **Split "Shirts & hoodies" in two:** shirts in one slot, hoodies, sweatshirts, cardigans and jerseys in another. A closed shirt goes under the knit (collar and hem showing, as under a sweater); an open shirt goes over it (a flannel over a hoodie). The order comes from the open or closed reading above, so no item needs tagging by hand.
 2. **Open pieces over one-pieces:** cardigans, shrugs, open shirts and open hoodies can go over a dress or romper, as in the game's own romper-and-hoodie outfit; closed ones still cannot.

@@ -12,9 +12,16 @@ function figureBox(who, crop) {
   if (worn.hair) limbWear.push('backdrop');                            // the short-hair base's grey is a shade off the stage's: keyed out
   body.append(coveredLayer(figureSrc(who, worn), limbWear, who, null, true,   // the figure itself
     FEET.some(s => worn[s]) ? `inset(0 0 ${((1536 - ANKLE[who]) / 1536 * 100).toFixed(2)}% 0)` : null));
-  for (const s of DRAW) {
+  // A shirt goes under a hoodie or sweater, or over it when the shirt is worn open (read from its layer; the stage is
+  // drawn again once that is known). The one on top covers the other.
+  const shirt = worn.shirt && worn.layer && jobs.find(o => o.job === worn.shirt);
+  if (shirt && !(shirt.job in openCache)) isOpen(shirt).then(open => { if (open) renderStage(); });
+  const shirtOver = !!(shirt && openCache[shirt.job]);
+  const order = shirtOver ? DRAW.flatMap(s => s === 'shirt' ? [] : s === 'layer' ? ['layer', 'shirt'] : [s]) : DRAW;
+  const covers = (c, s) => shirtOver && c === 'layer' && s === 'shirt' ? false : shirtOver && c === 'shirt' && s === 'layer' ? true : (COVERS[c] || []).includes(s);
+  for (const s of order) {
     const j = jobs.find(j => j.job === worn[s]); if (!j) continue;
-    const coverers = Object.keys(COVERS).filter(c => COVERS[c].includes(s) && worn[c]).map(c => jobs.find(o => o.job === worn[c])).filter(Boolean);
+    const coverers = Object.keys(COVERS).filter(c => covers(c, s) && worn[c]).map(c => jobs.find(o => o.job === worn[c])).filter(Boolean);
     if (UNDER_FACE.includes(s)) coverers.push('face');                  // the face stays in front of hoods and collars
     if (s === 'hair' && hat && COVERS_HAIR(hat)) coverers.push([hat, 'hair']);   // a hairstyle goes up inside a hat, like the figure's own hair
     const layer = coveredLayer(layerSrc(j), coverers, who, layerFilter(j, s)); layer.dataset.job = j.job; body.append(layer);

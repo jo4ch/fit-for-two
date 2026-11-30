@@ -18,7 +18,7 @@ function restore() {
   try {
     const d = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (!d) return;
     for (const w of ['jason', 'lucia']) for (const [slot, id] of Object.entries(d.worn?.[w] || {}))
-      if (jobs.some(j => j.job === id && j.ready && j.character === w && j.slot === slot)) state.worn[w][slot] = id;
+      { const j = jobs.find(j => j.job === id && j.ready && j.character === w); if (j) state.worn[w][j.slot] = id; }   // by the item's slot now (shirts moved out of the hoodie slot)
     got = new Set(d.got || []);
   } catch (e) {}
 }

@@ -6,9 +6,12 @@ The catalogue's own types are not reliable on their own ("Tops/Top" holds biker 
 earrings, bracelets and chains, "Masks" holds bandanas and neck gaiters, "Bodysuits" holds rompers and a swimsuit),
 so the item name decides wherever it is clearer than the type.
 
-Slots are where an item is worn; one item per slot. `excl` lists the other slots an item takes over (a dress
-takes the top, shirt/hoodie and bottom slots, owner: no shirts or hoodies over one-pieces; bib overalls the shirt/hoodie
-and bottom slots, a top still shows under them; a full outfit everything but jacket and accessories).
+Slots are where an item is worn; one item per slot. Upper body, inside out: top (T-shirts, tanks, crop tops, polos),
+shirt (button shirts), layer (hoodies, sweatshirts, cardigans, jerseys), outer (jackets). The builder draws a shirt under
+the layer, or over it when the shirt is worn open (read from its picture). `excl` lists the other slots an item takes
+over (a dress takes the top, shirt, layer and bottom slots, though the builder lets an open shirt or cardigan stay over
+it; bib overalls the shirt, layer and bottom slots, a top still shows under them; a full outfit everything but jacket and
+accessories; open footwear the socks, as in the game).
 """
 import collections, json, os, re, sys
 
@@ -17,7 +20,7 @@ CAT = json.load(open(f'{ROOT}/assets/items/catalog.json'))
 
 # slot -> browse group shown in the builder
 GROUP = {'head': 'Hats', 'eyes': 'Glasses', 'mask': 'Masks', 'ears': 'Jewellery', 'neck': 'Jewellery', 'wrist': 'Jewellery',
-         'outer': 'Jackets', 'layer': 'Shirts & hoodies', 'top': 'Tops', 'onepiece': 'Dresses & one-pieces',
+         'outer': 'Jackets', 'layer': 'Shirts & hoodies', 'shirt': 'Shirts & hoodies', 'top': 'Tops', 'onepiece': 'Dresses & one-pieces',
          'outfit': 'Outfits', 'bottom': 'Bottoms', 'socks': 'Shoes', 'feet': 'Shoes'}
 
 
@@ -30,13 +33,14 @@ def classify(r):
 
     if c == 'Other':
         if t == 'Body Armor': return 'outer', 'Vests', []
-        return 'outfit', 'Outfits', ['top', 'layer', 'onepiece', 'bottom']
+        return 'outfit', 'Outfits', ['top', 'shirt', 'layer', 'onepiece', 'bottom']
 
     if c == 'Footwear':
         if has(n, 'socks?'): return 'socks', 'Socks', []
         if has(n, 'boots?', 'ugglies'): return 'feet', 'Boots', []
         if has(n, 'heels?', 'stilettos?', 'court shoes', 'courts?', 'pumps?') or 'heel' in n: return 'feet', 'Heels', []
-        if has(n, 'sandals?', 'slides?', 'flip flops?', 'espadrilles?', 'thongs?', 'mules?'): return 'feet', 'Sandals & slides', []
+        if has(n, 'espadrilles?'): return 'feet', 'Sandals & slides', []
+        if has(n, 'sandals?', 'slides?', 'flip flops?', 'thongs?', 'mules?'): return 'feet', 'Sandals & slides', ['socks']   # open: no socks
         if has(n, 'brogues?', 'loafers?', 'oxfords?', 'monk strap shoes', 'ballet flats?', 'flats?', 'derbys?'): return 'feet', 'Smart & flats', []
         return 'feet', 'Sneakers', []
 
@@ -63,10 +67,10 @@ def classify(r):
 
     if c == 'One Pieces':
         if has(n, 'bodysuit', 'bodysuits'): return 'top', 'Bodysuits', []
-        if has(n, 'overalls', 'dungarees'): return 'onepiece', 'Overalls', ['layer', 'bottom']
-        if has(n, 'swimsuit'): return 'onepiece', 'Swimwear', ['top', 'layer', 'bottom']
-        if has(n, 'dress', 'gown'): return 'onepiece', 'Dresses', ['top', 'layer', 'bottom']
-        return 'onepiece', 'Jumpsuits', ['top', 'layer', 'bottom']          # jumpsuits, rompers, unitards, coveralls
+        if has(n, 'overalls', 'dungarees'): return 'onepiece', 'Overalls', ['shirt', 'layer', 'bottom']
+        if has(n, 'swimsuit'): return 'onepiece', 'Swimwear', ['top', 'shirt', 'layer', 'bottom']
+        if has(n, 'dress', 'gown'): return 'onepiece', 'Dresses', ['top', 'shirt', 'layer', 'bottom']
+        return 'onepiece', 'Jumpsuits', ['top', 'shirt', 'layer', 'bottom']          # jumpsuits, rompers, unitards, coveralls
 
     if c == 'Bottoms':
         if has(n, 'bikini', 'thong'): return 'bottom', 'Swimwear', []
@@ -99,7 +103,7 @@ def classify(r):
     if (has(n, 'shirt') and not has(n, 't-shirt', 'tee')) or t in ('Casual Shirts', 'Dress Shirts', 'Shirts', 'Shirt', 'Plaid Shirts', 'Vintage Plaid Shirts',
             'Denim Shirts', 'Linen Shirts', 'Cuban Shirts', 'Hawaiian Shirts', 'Patterned Short Sleeve Shirts', 'Tactical Shirts', 'Origins Track Shirts', 'Elite Track Shirts'):
         if t in ('Basketball Jerseys', 'Football Jerseys'): return 'layer', 'Jerseys', []
-        return 'layer', 'Shirts', []
+        return 'shirt', 'Shirts', []
     if has(n, 'bikini'): return 'top', 'Swimwear', []
     if has(n, 'bra', 'bralette') or 'Bras' in t or t == 'Bralettes' or 'Sports Bras' in t: return 'top', 'Bras & bralettes', []
     if has(n, 'crop', 'cropped', 'bandeau', 'bustier', 'corset', 'tube', 'halterneck', 'halter') or t in ('Crop Tops', 'Retro Crop Tops', 'Corsets', 'Bustiers', 'Strapless Tops', 'Halter Neck Tops', 'Off-Shoulder Tops', 'Future Vintage Crop Tops', 'Basic Crop Tops', 'Elite Crop Tops', 'Origins Crop Tops', 'Tops'):

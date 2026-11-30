@@ -78,20 +78,27 @@ function fadeEdges(e) {
 
 function pick(who) { if (who !== state.who) { state.who = who; $('items').scrollTop = 0; closeDetail(); } if (state.list) closeList(); if (state.looks) closeLooks(); render(); }
 
-function applyWear(worn, job) {                                        // the outfit after putting job on: what it takes over comes off
+// What it takes over comes off, except that a shirt, cardigan or hoodie worn open can stay over a one-piece (as in the
+// game's own romper-and-hoodie outfit). trust: a saved or shared look, already valid when it was made.
+const OVER_ONEPIECE = ['shirt', 'layer'];
+const staysOver = (piece, onepiece) => onepiece.slot === 'onepiece' && OVER_ONEPIECE.includes(piece.slot) && openCache[piece.job] === true;
+function applyWear(worn, job, trust = false) {                         // the outfit after putting job on
   const w = { ...worn };
-  for (const s of job.excl) delete w[s];
-  for (const [s, id] of Object.entries(w)) { const o = jobs.find(j => j.job === id); if (o && o.excl.includes(job.slot)) delete w[s]; }
+  for (const s of job.excl) { const o = jobs.find(j => j.job === w[s]); if (o && (trust || staysOver(o, job))) continue; delete w[s]; }
+  for (const [s, id] of Object.entries(w)) { const o = jobs.find(j => j.job === id); if (o && o.excl.includes(job.slot) && !trust && !staysOver(job, o)) delete w[s]; }
   w[job.slot] = job.job;
   return w;
 }
-function wear(job) {
+async function wear(job) {
   const who = state.who, before = { ...state.worn[who] };
   hideHint();
   if (before[job.slot] === job.job) { delete state.worn[who][job.slot]; render(); return; }
-  const worn = state.worn[who] = applyWear(before, job);
+  const worn = Object.values(before).map(id => jobs.find(j => j.job === id)).filter(Boolean);   // open or not decides whether a piece stays over a one-piece
+  const ask = job.slot === 'onepiece' ? worn.filter(o => OVER_ONEPIECE.includes(o.slot)) : OVER_ONEPIECE.includes(job.slot) && worn.some(o => o.slot === 'onepiece') ? [job] : [];
+  if (ask.some(o => !(o.job in openCache))) await Promise.all(ask.map(isOpen));
+  const now = state.worn[who] = applyWear(before, job);
   render();
-  const off = Object.keys(before).filter(s => s !== job.slot && !worn[s]).map(s => jobs.find(j => j.job === before[s])).filter(Boolean);
+  const off = Object.keys(before).filter(s => s !== job.slot && !now[s]).map(s => jobs.find(j => j.job === before[s])).filter(Boolean);
   if (off.length) toast(`Took off ${andList(off.map(j => j.base))}`, () => { state.worn[who] = before; render(); });   // something came off on its own
 }
 const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];

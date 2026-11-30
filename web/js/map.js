@@ -236,7 +236,7 @@ function openDetail(j) {
   d.querySelector('.back').onclick = closeDetail;
   const btn = $('dwear');
   const setBtn = () => { const worn = state.worn[state.who][j.slot] === j.job; btn.className = 'btn ' + (worn ? 'ghost' : 'primary'); btn.disabled = !j.ready; btn.textContent = !j.ready ? 'Coming soon' : worn ? 'Take off' : 'Wear it'; };
-  btn.onclick = () => { wear(j); setBtn(); }; setBtn();
+  btn.onclick = async () => { await wear(j); setBtn(); }; setBtn();
 
   const where = $('where');
   if (!(e.stores && e.stores.length)) {

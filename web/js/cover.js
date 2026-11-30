@@ -10,6 +10,8 @@
 //   Layers under it also lose 6 px beyond its other side edges; the figure loses 6 px beyond the shoulders of a sleeved garment.
 //   Never in the front opening (a gap at the body's centre line) and never below the hem. A garment has a sleeve on a side
 //   only if it reaches past the body's side within 120 px below the armpit: a hem that flares past the hip is not a sleeve.
+//   A sleeve lying against the body (a sweater's: covering most of the arm's width) counts as carrying on, so what is under
+//   it is cut above the armpit too.
 // - Limbs: where a garment covers most (60%) of one of the figure's arms or legs in a row, and still does 16 px lower,
 //   the part of that arm or leg outside the garment's edges is hidden. Gaps inside the garment (a slit, mesh) stay.
 //   Bottoms, one-pieces and outfits do the same for the hips (the body run from the waistband to the crotch, at 85%).
@@ -24,13 +26,13 @@
 // Arms, legs and the body's sides come from the display figure, backdrop keyed: below the armpits the arms stand apart,
 // above them the body's side is carried up; the crotch is the first row with a gap right at the centre line, and below it
 // the legs are the runs either side of that line.
-const COVERS = { outer: ['layer', 'top', 'onepiece', 'outfit', 'wrist'], layer: ['top', 'onepiece', 'wrist'], top: ['wrist'], onepiece: ['wrist'], outfit: ['wrist'] };   // what a garment in this slot covers (a long sleeve covers a watch)
-const LIMBS = { top: 'arm', layer: 'arm', outer: 'arm', onepiece: 'arm leg', outfit: 'arm leg', bottom: 'leg' };   // what each slot can cover on the figure
+const COVERS = { outer: ['layer', 'shirt', 'top', 'onepiece', 'outfit', 'wrist'], layer: ['shirt', 'top', 'onepiece', 'wrist'], shirt: ['top', 'onepiece', 'wrist'], top: ['wrist'], onepiece: ['wrist'], outfit: ['wrist'] };   // what a garment in this slot covers (a long sleeve covers a watch); an open shirt over a hoodie swaps the two (stage.js)
+const LIMBS = { top: 'arm', shirt: 'arm', layer: 'arm', outer: 'arm', onepiece: 'arm leg', outfit: 'arm leg', bottom: 'leg' };   // what each slot can cover on the figure
 const COVERS_HAIR = j => ['Caps', 'Hats', 'Beanies'].includes(j.kind) && !/\bvisor\b|headband/i.test(j.name);   // headwear the hair goes up inside (not visors, headbands, scarves)
-const UNDER_FACE = ['top', 'layer', 'outer', 'onepiece', 'outfit', 'neck'];   // slots that stay behind the face
+const UNDER_FACE = ['top', 'shirt', 'layer', 'outer', 'onepiece', 'outfit', 'neck'];   // slots that stay behind the face
 const BODY_CX = { jason: 516, lucia: 512 };                              // body centre line in the 1024 px canvas (measured)
 const COVER_ON = new URLSearchParams(location.search).get('cover') !== '0';   // ?cover=0 shows layers uncut, to compare
-const imgCache = {}, coverCache = {}, profCache = {}, faceCache = {}, bgCache = {};
+const imgCache = {}, coverCache = {}, profCache = {}, faceCache = {}, bgCache = {}, openCache = {};
 const loadImg = src => imgCache[src] || (imgCache[src] = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }));
 const pixelsOf = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
@@ -72,6 +74,21 @@ function bodyProfile(who) {                                             // per r
     else top = H;
     return { L, R, top, armL, armR, legL, legR, torso, W, H };
   }));
+}
+// Worn open: the garment is see-through down the body's centre line for most of its height (an open shirt, cardigan or
+// jacket), read once from its layer. An open shirt goes over a hoodie or sweater, and open pieces can go over a dress.
+function isOpen(j) {
+  if (j.job in openCache) return Promise.resolve(openCache[j.job]);
+  return loadImg(layerSrc(j)).then(im => {
+    const { data: d, width: W, height: H } = pixelsOf(im), cx = Math.round(BODY_CX[j.character] * W / 1024);
+    let y0 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) { let any = false; for (let x = 0, i = y * W * 4 + 3; x < W; x++, i += 4) if (d[i] > 100) { any = true; break; }
+      if (any) { if (y0 < 0) y0 = y; y1 = y; } }
+    if (y0 < 0) return (openCache[j.job] = false);
+    const a = Math.round(y0 + .25 * (y1 - y0)), b = Math.round(y0 + .75 * (y1 - y0)); let gap = 0;
+    for (let y = a; y < b; y++) { let solid = false; for (let x = cx - 4; x <= cx + 4; x++) if (d[(y * W + x) * 4 + 3] > 100) { solid = true; break; } if (!solid) gap++; }
+    return (openCache[j.job] = gap > .3 * (b - a));
+  }).catch(() => (openCache[j.job] = false));
 }
 function fromEdge(pass, W, H) {                                         // pixels the canvas edge reaches through pass pixels only
   const seen = new Uint8Array(W * H), stack = new Int32Array(W * H); let n = 0;
@@ -121,10 +138,13 @@ function coverMask(j, who, body, limbs = '') {                          // canva
     const sideOf = (r, y) => { const c0 = (r[0] + r[1]) / 2; return c0 < cx - L[y] ? 'L' : c0 > cx + R[y] ? 'R' : null; };   // a sleeve below the armpits
     const armRowL = new Uint8Array(H), armRowR = new Uint8Array(H);
     for (let y = top; y < H; y++) for (const r of rows[y]) { const sd = sideOf(r, y); if (sd === 'L') armRowL[y] = 1; else if (sd === 'R') armRowR[y] = 1; }
-    const near = a => a.subarray(top, top + SLEEVE_REACH).includes(1), hasL = near(armRowL), hasR = near(armRowR);   // a sleeve starts at the armpit; a hem flaring past the hip is not one
+    const reachL = new Uint8Array(H), reachR = new Uint8Array(H);   // rows below the armpits where the garment covers most of the figure's arm: a sleeve, lying against the body or not (a tank's side does not)
+    const armCover = (sp, y) => { const s0 = sp[y * 2], s1 = sp[y * 2 + 1]; if (s0 < 0 || s1 - s0 < 6) return 0; let n = 0; for (let i = y * W + s0, e = y * W + s1; i < e; i++) n += on[i]; return n / (s1 - s0); };
+    for (let y = top; y < H; y++) { if (armCover(P.armL, y) >= COV) reachL[y] = 1; if (armCover(P.armR, y) >= COV) reachR[y] = 1; }
+    const near = a => a.subarray(top, top + SLEEVE_REACH).includes(1), hasL = near(armRowL) || near(reachL), hasR = near(armRowR) || near(reachR);   // a sleeve starts at the armpit; a hem flaring past the hip is not one
     const arm = (r, side, y) => y >= top ? sideOf(r, y) === side                                // above the armpits: a sleeved garment reaching past the body's side
       : side === 'L' ? hasL && r[0] < cx && r[0] < cx - L[y] : hasR && r[1] > cx && r[1] - 1 > cx + R[y];
-    const sleeveOn = (side, y, k) => { const yy = Math.min(H - 1, y + k); return yy < top || (side === 'L' ? armRowL : armRowR)[yy] === 1; };
+    const sleeveOn = (side, y, k) => { const yy = Math.min(H - 1, y + k); return yy < top || (side === 'L' ? armRowL[yy] || reachL[yy] : armRowR[yy] || reachR[yy]) === 1; };
     for (let y = 0; y < H; y++) {
       const rs = rows[y]; if (!rs.length) continue;
       for (let k = 0; k < rs.length - 1; k++) {                         // gaps between runs

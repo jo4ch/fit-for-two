@@ -5,7 +5,7 @@
 const idOf = job => jobs.find(j => j.job === job)?.item_id;
 function outfitFromIds(who, ids) {                                       // item ids (stable) to an outfit, finished items only
   let w = {};
-  for (const id of ids) { const j = jobs.find(j => j.character === who && j.item_id === id && j.ready); if (j) w = applyWear(w, j); }
+  for (const id of ids) { const j = jobs.find(j => j.character === who && j.item_id === id && j.ready); if (j) w = applyWear(w, j, true); }
   return w;
 }
 const idsOf = who => Object.values(state.worn[who]).map(idOf).filter(Boolean);

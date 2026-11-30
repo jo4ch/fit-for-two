@@ -36,7 +36,7 @@ function surprise() {                                                    // a ra
   const pick1 = a => a[Math.floor(Math.random() * a.length)], before = { ...state.worn[who] };
   let w = before.hair ? { hair: before.hair } : {}; const add = j => { if (j) w = applyWear(w, j); };   // the hairstyle stays
   if (pool('onepiece').length && Math.random() < .25) add(pick1(pool('onepiece')));
-  else { add(pick1(pool('top'))); if (Math.random() < .35) add(pick1(pool('layer'))); add(pick1(pool('bottom'))); }
+  else { add(pick1(pool('top'))); if (Math.random() < .35) add(pick1(pool(Math.random() < .5 ? 'shirt' : 'layer'))); add(pick1(pool('bottom'))); }
   if (Math.random() < .45) add(pick1(pool('outer'))); add(pick1(pool('feet')));
   for (const [slot, odds] of [['head', .35], ['eyes', .3], ['neck', .3], ['wrist', .25]]) if (Math.random() < odds) add(pick1(pool(slot)));
   if (!Object.keys(w).length) { toast('Nothing ready matches the filters'); return; }

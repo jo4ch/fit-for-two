@@ -11,8 +11,8 @@ const layerSrc = j => DATA + j.layer + '?v=' + j.v;   // a layer is fetched agai
 
 // Where each item is worn (one item per slot), its browse group and kind come from slots.json, made for the whole
 // catalogue by scripts/classify_items.py. An item's `excl` lists the slots it takes over (a dress: top and bottom).
-const DRAW = ['socks', 'feet', 'bottom', 'wrist', 'top', 'onepiece', 'outfit', 'layer', 'neck', 'outer', 'hair', 'mask', 'ears', 'eyes', 'head'];   // back to front; watches and bracelets under sleeves; hair over clothes, under hats
-const WEAR_ORDER = ['head', 'hair', 'eyes', 'mask', 'ears', 'neck', 'outer', 'layer', 'top', 'onepiece', 'outfit', 'wrist', 'bottom', 'socks', 'feet'];   // "Wearing" chips, head down
+const DRAW = ['socks', 'feet', 'bottom', 'wrist', 'top', 'onepiece', 'outfit', 'shirt', 'layer', 'neck', 'outer', 'hair', 'mask', 'ears', 'eyes', 'head'];   // back to front; watches and bracelets under sleeves; a shirt under a hoodie or sweater, or over it when worn open (stage.js); hair over clothes, under hats
+const WEAR_ORDER = ['head', 'hair', 'eyes', 'mask', 'ears', 'neck', 'outer', 'layer', 'shirt', 'top', 'onepiece', 'outfit', 'wrist', 'bottom', 'socks', 'feet'];   // "Wearing" chips, head down
 const GROUPS = ['Tops', 'Shirts & hoodies', 'Jackets', 'Dresses & one-pieces', 'Outfits', 'Bottoms', 'Shoes', 'Hair', 'Hats', 'Glasses', 'Masks', 'Jewellery'];
 const FEET = ['feet', 'socks'];   // slots that cover the feet
 // Row (of 1536) where each figure's foot starts. While footwear is worn the figure is hidden below it:
