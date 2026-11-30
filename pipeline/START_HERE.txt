@@ -6,6 +6,14 @@ NORMAL RUN. In a NEW Codex chat, paste:
 
    Do the rest of the jobs, then run .venv/bin/python tools/sheet.py. If a job already has work/JOB/1_worn.png, keep it and do steps 2 and 3 only.
 
-HAIR TEST. Only after display/jason_buzz.png and display/lucia_buzz.png exist (for_chatgpt/README.txt). In a NEW Codex chat, paste:
+HAIR TEST, two steps.
+
+1. In a NEW Codex chat, paste:
+
+   Make the two short-hair base figures. For jason, then lucia: generate an image with the image generation tool, attaching for_chatgpt/WHO.png and for_chatgpt/WHO_buzz_cut.png in that order, with the text of for_chatgpt/PROMPT_buzz_base.txt as the prompt, unchanged. Save each as display/WHO_buzz.png. Make each once, then stop.
+
+   Then let Claude check that they line up.
+
+2. In a NEW Codex chat, paste:
 
    Do the hair jobs in hair_jobs.csv, then stop. Do not do the jobs in jobs.csv.
