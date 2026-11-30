@@ -21,7 +21,7 @@ Old names used in `docs/spec.md` and `_archive/`: `codex_figure_test/` is now `p
 - Do not crawl or bulk-download from item sites that block automated access, and do not work around bot protection. Source files come from the owner.
 - Do not use extracted or leaked game files.
 - Priority is the quality of the on-figure display.
-- Layer generation is a bulk job for ChatGPT Codex, so every test must use exactly the bulk inputs: one dressing figure per character (`pipeline/figures/<who>.png`), the two prompt files used word for word, and the item picture as the only thing that changes. Never put the item's name, type or any item-specific wording in a prompt, and never pick inputs per item. No wording that says the items come from a video game.
+- Layer generation is a bulk job for ChatGPT Codex, so every test must use exactly the bulk inputs: one dressing figure per character (`pipeline/figures/<who>.png`), the two prompt files used word for word, and the item picture as the only thing that changes, apart from one line naming the item's catalogue type and category that `tools/jobs.py` fills in (D46). Never put the item's name, colour or any other item-specific wording in a prompt, and never pick inputs per item. No wording that says the items come from a video game.
 - Claude does not make or edit images. Figure or backdrop changes are made by the owner in ChatGPT; code only measures, composes previews, turns a flat background colour into transparency and removes stray striped pieces.
 - Do not touch `pipeline/` working files (`jobs.csv`, prompts, `figures/`, `work/`, `out/`) while the owner has Codex running there.
 - No em dashes anywhere (UI text, code, docs).

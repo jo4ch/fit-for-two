@@ -80,7 +80,7 @@ assets/              local only: item renders, figures, map tiles, shop icons
 
 ## Status
 
-A working prototype. The builder lists 209 items so far, 89 of them with finished layers; the data scripts already cover the full catalogue of 4,215 items, and layers are generated in batches.
+A working prototype. The builder lists 402 items so far, 187 of them with finished layers; the data scripts already cover the full catalogue of 4,215 items, and layers are generated in batches.
 
 Development was driven by a written spec and decision log ([docs/spec.md](docs/spec.md)): each approach tried (mannequin renders, a hosted open-weights model, local cut-out code) is recorded with why it was kept or dropped. The app and tooling were built with Claude Code; the layer generation runs in ChatGPT Codex.
 

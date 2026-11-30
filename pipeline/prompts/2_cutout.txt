@@ -2,6 +2,7 @@ Use your image generation tool for this. Generate a new image with the image mod
 
 Image 1: a person on a flat mid grey backdrop, wearing one item and underwear with bold magenta and lime stripes.
 Image 2: the same person before, wearing only that striped underwear. It is a reference for what to take away.
+The item to keep is of this kind: ITEM_KIND. The striped underwear is never the item.
 
 Make image 1 again with only the item left, on a transparent background, in exactly the same place. The result will be laid over the person, so it must line up with image 1 exactly.
 

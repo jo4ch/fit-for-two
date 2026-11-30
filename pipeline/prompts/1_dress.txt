@@ -2,7 +2,7 @@ Use your image generation tool for this. Generate a new image with the image mod
 Do not write or run code. Do not use Python, the data analysis tool, or any script. Do not crop, cut out, paste, warp or resize either image.
 
 Image 1 is a fixed template: a person in underwear with bold magenta and lime stripes, standing on a flat mid grey backdrop.
-Image 2 is a reference picture of one clothing item on a white background.
+Image 2 is a reference picture of one clothing item on a white background. Kind of item: ITEM_KIND. The kind tells you where the item is worn; image 2 decides everything else about it.
 
 Generate image 1 again with one change: the person is now wearing the item from image 2.
 
