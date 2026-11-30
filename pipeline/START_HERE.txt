@@ -16,4 +16,4 @@ HAIR TEST, two steps.
 
 2. In a NEW Codex chat, paste:
 
-   Do the hair jobs in hair_jobs.csv, then stop. Do not do the jobs in jobs.csv.
+   Do the hair jobs in hair_jobs.csv, then stop. Do not do the jobs in jobs.csv. If a job already has work/JOB/1_worn.png, keep it and do steps 2 and 3 only.
