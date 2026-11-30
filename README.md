@@ -12,7 +12,7 @@ An outfit builder for Jason and Lucia, the two leads of GTA VI. Pick items from 
 - **Hairstyles.** Hairstyles from the game, made the same way on a short-haired copy of each character, so the hairline meets the face exactly. Long hair falls over a jacket collar and goes up inside a hat.
 - **Clothes that cover properly.** On screen, a jacket hides the T-shirt sleeves under it, long sleeves and trousers hide the arms and legs, a watch goes under a long sleeve, a cap hides the hair it presses down and a hood stays behind the jaw. All of it is computed in the browser from the layers themselves.
 - **Both or one.** Jason and Lucia side by side at their real heights, or one at a time, with an animated switch. Outfit changes crossfade only once every layer is ready, so half-built frames never show.
-- **Browse and filter.** Search, category and sub-category pills, sort, price and shop filters, and a "Surprise me" that dresses a character from what's available.
+- **Browse and filter.** Search, category and sub-category pills, sort, price, shop and style filters, and a "Surprise me" that dresses a character from what's available. Styles (Smart, Casual, Street, Sporty, Beach, Vintage, Outdoor) come from the kinds of shop that sell each item in the game.
 - **Where to buy it.** Each item has a "Sold at" map with the real shop pins, animated zoom and pan, and branch names.
 - **Shopping list.** For Jason, Lucia or both: the fewest shops that sell everything, visited in the shortest order on a numbered route, with ticks for items already bought and a copy-as-text option.
 - **Share and save.** A link that rebuilds both outfits, a picture of the stage with prices, and named saved looks kept in the browser.

@@ -229,7 +229,7 @@ function openDetail(j) {
   const e = j.shop, d = $('detail');
   d.innerHTML = `<button class="back">${BACK}Back</button>
     <div class="dhero"><div class="thumb"><img src="${j.thumb}"${j.ready && j.slot === 'hair' ? ' class="bust"' : ''} alt=""></div>
-      <div><h3>${esc(j.base)}</h3><div class="sub">${esc(j.colour)}${j.colour ? ' · ' : ''}${esc(j.kind)}</div>
+      <div><h3>${esc(j.base)}</h3><div class="sub">${esc(j.colour)}${j.colour ? ' · ' : ''}${esc(j.kind)}</div>${e.style ? `<div class="styles" title="From the shops that sell it">${e.style.map(s => `<span>${s}</span>`).join('')}</div>` : ''}
       <div class="price">${priceText(j) || '<small>No price listed</small>'}${e.price && e.price.length > 1 ? '<small>range</small>' : ''}</div></div>
       <button class="btn" id="dwear"></button></div>
     <div class="where" id="where"></div>`;

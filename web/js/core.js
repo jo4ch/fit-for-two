@@ -40,7 +40,7 @@ function parseCSV(text) {
 }
 
 const state = { who: 'jason', worn: { jason: {}, lucia: {} }, shadow: false, together: true, cat: 'all', kind: 'all', q: '', detail: null, list: null, looks: false,
-                sort: 'rec', maxPrice: 0, shop: '' };
+                sort: 'rec', maxPrice: 0, shop: '', style: '' };
 
 // Real heights in the Together view. Each figure's height in its canvas is taken from eye level to the floor
 // (eye height is about 93.6% of a person's height, which leaves hair out); the tallest stays at full size and the

@@ -2,10 +2,13 @@
 // Plain scripts sharing one global scope, loaded in order by index.html.
 
 // ---------- Sort, filters and Surprise me ----------
-const filtersOn = () => (state.sort !== 'rec') + (state.maxPrice > 0) + (state.shop !== '');
+// Style comes from where the game sells an item (scripts/build_shops.py): a hairstyle has none and is never filtered by
+// style or price, since it is not bought.
+const filtersOn = () => (state.sort !== 'rec') + (state.maxPrice > 0) + (state.shop !== '') + (state.style !== '');
 function passes(j) {
-  const p = j.shop.price ? j.shop.price[0] : null;
-  if (state.maxPrice && (p == null || p >= state.maxPrice)) return false;   // "under"
+  const p = j.shop.price ? j.shop.price[0] : null, hair = j.slot === 'hair';
+  if (state.style && !hair && !(j.shop.style || []).includes(state.style)) return false;
+  if (state.maxPrice && !hair && (p == null || p >= state.maxPrice)) return false;   // "under"
   if (state.shop && !(j.shop.stores || []).includes(state.shop)) return false;
   return true;
 }
@@ -14,15 +17,17 @@ function setupFilters() {
   $('filterbtn').onclick = () => { fs.hidden = !fs.hidden; $('filterbtn').setAttribute('aria-expanded', !fs.hidden); };
   const sync = () => {
     $('fsort').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state.sort));
+    $('fstyle').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state.style));
     $('fprice').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === state.maxPrice));
     $('fshop').value = state.shop;
     const n = filtersOn(), badge = $('filterbtn').querySelector('.badge'); badge.hidden = !n; badge.textContent = n;
     $('items').scrollTop = 0; renderItems();
   };
   $('fsort').onclick = e => { const b = e.target.closest('button'); if (b) { state.sort = b.dataset.v; sync(); } };
+  $('fstyle').onclick = e => { const b = e.target.closest('button'); if (b) { state.style = b.dataset.v; sync(); } };
   $('fprice').onclick = e => { const b = e.target.closest('button'); if (b) { state.maxPrice = +b.dataset.v; sync(); } };
   $('fshop').onchange = e => { state.shop = e.target.value; sync(); };
-  $('freset').onclick = () => { state.sort = 'rec'; state.maxPrice = 0; state.shop = ''; sync(); };
+  $('freset').onclick = () => { state.sort = 'rec'; state.maxPrice = 0; state.shop = ''; state.style = ''; sync(); };
   // shops that sell something either character can wear, grouped by kind of shop
   const sold = new Set(jobs.flatMap(j => j.shop.stores || []));
   const byCat = {}; for (const id of sold) { const st = shops.stores[id]; if (st) (byCat[st.cat] ||= []).push(id); }

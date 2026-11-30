@@ -241,6 +241,8 @@ dialog#about form { display:flex; justify-content:flex-end; margin-top:6px }
 .dhero .thumb { aspect-ratio:1; border-radius:9px; background:radial-gradient(120% 90% at 50% 35%, #777a81 0%, var(--tile) 55%, #5d6067 100%); display:grid; place-items:center; overflow:hidden }
 .dhero .thumb img { width:86%; height:86%; object-fit:contain }
 .dhero .thumb img.bust { width:100%; height:100%; object-fit:cover; object-position:50% 100% }
+.dhero .styles { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px }
+.dhero .styles span { padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--dim); font-size:11px; font-weight:600 }
 .dhero h3 { font-size:15.5px; font-weight:700; line-height:1.25; letter-spacing:-.01em }
 .dhero .sub { color:var(--dim); font-size:12px; margin-top:2px }
 .dhero .price { font-size:18px; font-weight:700; margin-top:6px; font-variant-numeric:tabular-nums }
