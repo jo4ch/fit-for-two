@@ -9,12 +9,14 @@ function figureBox(who, crop) {
   if (crop) { const t = heightTransform(who); body.style.transform = t.transform; body.style.transformOrigin = t.origin; }
   const limbWear = Object.keys(LIMBS).filter(s => worn[s]).map(s => [jobs.find(o => o.job === worn[s]), LIMBS[s]]).filter(p => p[0]);   // the figure: arms and legs under clothes
   const hat = worn.head && jobs.find(o => o.job === worn.head); if (hat && COVERS_HAIR(hat)) limbWear.push([hat, 'hair']);           // and hair under a hat
-  body.append(coveredLayer(DATA + 'display/' + who + '.png', limbWear, who, null, true,   // the figure itself
+  if (worn.hair) limbWear.push('backdrop');                            // the short-hair base's grey is a shade off the stage's: keyed out
+  body.append(coveredLayer(figureSrc(who, worn), limbWear, who, null, true,   // the figure itself
     FEET.some(s => worn[s]) ? `inset(0 0 ${((1536 - ANKLE[who]) / 1536 * 100).toFixed(2)}% 0)` : null));
   for (const s of DRAW) {
     const j = jobs.find(j => j.job === worn[s]); if (!j) continue;
     const coverers = Object.keys(COVERS).filter(c => COVERS[c].includes(s) && worn[c]).map(c => jobs.find(o => o.job === worn[c])).filter(Boolean);
     if (UNDER_FACE.includes(s)) coverers.push('face');                  // the face stays in front of hoods and collars
+    if (s === 'hair' && hat && COVERS_HAIR(hat)) coverers.push([hat, 'hair']);   // a hairstyle goes up inside a hat, like the figure's own hair
     const layer = coveredLayer(layerSrc(j), coverers, who, layerFilter(j, s)); layer.dataset.job = j.job; body.append(layer);
   }
   box.dataset.who = who;

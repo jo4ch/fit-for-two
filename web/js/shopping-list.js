@@ -31,7 +31,7 @@ const Name = w => w[0].toUpperCase() + w.slice(1);
 function listRows(scope) {
   const per = [];
   for (const w of scope === 'both' ? ['jason', 'lucia'] : [scope])
-    for (const slot of WEAR_ORDER) { const j = jobs.find(j => j.job === state.worn[w][slot]); if (j) per.push({ w, j, got: got.has(w + ':' + j.item_id) }); }
+    for (const slot of WEAR_ORDER) { if (slot === 'hair') continue; const j = jobs.find(j => j.job === state.worn[w][slot]); if (j) per.push({ w, j, got: got.has(w + ':' + j.item_id) }); }
   const merge = list => { const m = new Map();
     for (const p of list) { const r = m.get(p.j.item_id); if (r) r.who.push(p.w); else m.set(p.j.item_id, { id: p.j.item_id, j: p.j, who: [p.w] }); }
     return [...m.values()].map(r => Object.assign(r, { qty: r.who.length, stores: (r.j.shop.stores || []).filter(id => shops.stores[id]),
@@ -90,7 +90,7 @@ const range = (lo, hi) => lo === hi ? money(lo) : money(lo) + '–' + money(hi);
 const sumOf = rows => rows.reduce((a, r) => [a[0] + r.lo, a[1] + r.hi], [0, 0]);
 const HOW = { award: 'In-game reward', collectible: 'Collectible', pickup: 'Pickup' };
 const howText = r => { const e = r.j.shop; return (e.obtain && HOW[e.obtain.how]) || (e.acq || []).join(', ') || 'Not sold in shops'; };
-const countWorn = w => Object.keys(state.worn[w]).length;
+const countWorn = w => Object.keys(state.worn[w]).filter(s => s !== 'hair').length;   // things to get: a hairstyle is not bought
 
 let listMap = null, listStops = '';
 function openList(scope) {

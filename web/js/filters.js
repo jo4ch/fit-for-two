@@ -34,7 +34,7 @@ function setupFilters() {
 function surprise() {                                                    // a random outfit from what is ready (and passes the filters)
   const who = state.who, pool = slot => jobs.filter(j => j.character === who && j.ready && j.slot === slot && passes(j));
   const pick1 = a => a[Math.floor(Math.random() * a.length)], before = { ...state.worn[who] };
-  let w = {}; const add = j => { if (j) w = applyWear(w, j); };
+  let w = before.hair ? { hair: before.hair } : {}; const add = j => { if (j) w = applyWear(w, j); };   // the hairstyle stays
   if (pool('onepiece').length && Math.random() < .25) add(pick1(pool('onepiece')));
   else { add(pick1(pool('top'))); if (Math.random() < .35) add(pick1(pool('layer'))); add(pick1(pool('bottom'))); }
   if (Math.random() < .45) add(pick1(pool('outer'))); add(pick1(pool('feet')));

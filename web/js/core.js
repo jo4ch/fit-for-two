@@ -5,18 +5,22 @@
 // item renders, map tiles and shop icons from assets/ (local only, not in the repository).
 const DATA = '../pipeline/';      // the layer factory: finished layers, display figures, job list (served from the repo root)
 const ITEMS = '../assets/items/';  // item renders and the catalogue (local only, not in the repository)
+const HAIR = '../assets/hair/';    // hair pictures and their catalogue (local only, not in the repository)
 const NOCACHE = { cache: 'no-store' };    // job list, finished-layer list and colour factors are always fetched fresh
 const layerSrc = j => DATA + j.layer + '?v=' + j.v;   // a layer is fetched again only when Codex has changed it (version from out/manifest.json)
 
 // Where each item is worn (one item per slot), its browse group and kind come from slots.json, made for the whole
 // catalogue by scripts/classify_items.py. An item's `excl` lists the slots it takes over (a dress: top and bottom).
-const DRAW = ['socks', 'feet', 'bottom', 'wrist', 'top', 'onepiece', 'outfit', 'layer', 'neck', 'outer', 'mask', 'ears', 'eyes', 'head'];   // back to front; watches and bracelets under sleeves
-const WEAR_ORDER = ['head', 'eyes', 'mask', 'ears', 'neck', 'outer', 'layer', 'top', 'onepiece', 'outfit', 'wrist', 'bottom', 'socks', 'feet'];   // "Wearing" chips, head down
-const GROUPS = ['Tops', 'Shirts & hoodies', 'Jackets', 'Dresses & one-pieces', 'Outfits', 'Bottoms', 'Shoes', 'Hats', 'Glasses', 'Masks', 'Jewellery'];
+const DRAW = ['socks', 'feet', 'bottom', 'wrist', 'top', 'onepiece', 'outfit', 'layer', 'neck', 'outer', 'hair', 'mask', 'ears', 'eyes', 'head'];   // back to front; watches and bracelets under sleeves; hair over clothes, under hats
+const WEAR_ORDER = ['head', 'hair', 'eyes', 'mask', 'ears', 'neck', 'outer', 'layer', 'top', 'onepiece', 'outfit', 'wrist', 'bottom', 'socks', 'feet'];   // "Wearing" chips, head down
+const GROUPS = ['Tops', 'Shirts & hoodies', 'Jackets', 'Dresses & one-pieces', 'Outfits', 'Bottoms', 'Shoes', 'Hair', 'Hats', 'Glasses', 'Masks', 'Jewellery'];
 const FEET = ['feet', 'socks'];   // slots that cover the feet
 // Row (of 1536) where each figure's foot starts. While footwear is worn the figure is hidden below it:
 // footwear layers carry their own feet, and the stage colour matches the figure's backdrop.
 const ANKLE = { jason: 1400, lucia: 1420 };
+// With a hairstyle on, the figure under it is the short-hair base (display/<who>_buzz.png, the game's Buzz Cut), so none
+// of the figure's own hair shows under a shorter style; the hairstyles were made on that same figure.
+const figureSrc = (who, worn) => DATA + 'display/' + who + (worn.hair ? '_buzz' : '') + '.png';
 // Face centre and size in each display figure, for the round pictures on the tabs.
 const FACE = { jason: { x: 507, y: 246, d: 150 }, lucia: { x: 503, y: 262, d: 165 } };
 

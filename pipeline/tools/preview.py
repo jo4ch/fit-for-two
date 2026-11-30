@@ -8,8 +8,8 @@ made transparent in the layer. Nothing else in the layer is touched; work/JOB/2_
 
 Preview: the figure wearing the item | the layer on the display figure | the layer on a checkerboard.
 Last, the job's entry in out/manifest.json and its card picture are brought up to date (tools/manifest.py).
-Hair jobs (hair_jobs.csv): no stripes to look for, the preview shows the layer on the job's own figure (the short-hair
-base it was made on), and the manifest is left alone until the builder has a hair slot."""
+Hair jobs (hair_jobs.csv): no stripes to look for, and the preview shows the layer on the job's own figure (the
+short-hair base it was made on)."""
 import csv, os, sys
 import numpy as np
 from PIL import Image
@@ -75,4 +75,5 @@ print(f"preview {j['preview']}")
 # the builder's list of finished layers and the card picture for this one (tools/manifest.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import manifest
-if not hair: manifest.update(j); print('manifest updated')
+manifest.update(j)
+print('manifest updated')

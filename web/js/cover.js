@@ -18,6 +18,8 @@
 //   cheeks, jaw, chin), so a hood or collar made on a head drawn a little lower stays behind the jaw. The face comes from
 //   display/<who>_face.png, the figure with its face painted flat green in ChatGPT (never shown). The upper half is left
 //   alone so a cap that comes with an outfit keeps its brim.
+// - Backdrop: the short-hair base (worn under a hairstyle) has its flat grey, reached from the canvas edge, cut away, since
+//   it came out a few levels darker than the stage colour the display figures match.
 // Arms, legs and the body's sides come from the display figure, backdrop keyed: below the armpits the arms stand apart,
 // above them the body's side is carried up; the crotch is the first row with a gap right at the centre line, and below it
 // the legs are the runs either side of that line.
@@ -27,7 +29,7 @@ const COVERS_HAIR = j => ['Caps', 'Hats', 'Beanies'].includes(j.kind) && !/\bvis
 const UNDER_FACE = ['top', 'layer', 'outer', 'onepiece', 'outfit', 'neck'];   // slots that stay behind the face
 const BODY_CX = { jason: 516, lucia: 512 };                              // body centre line in the 1024 px canvas (measured)
 const COVER_ON = new URLSearchParams(location.search).get('cover') !== '0';   // ?cover=0 shows layers uncut, to compare
-const imgCache = {}, coverCache = {}, profCache = {}, faceCache = {};
+const imgCache = {}, coverCache = {}, profCache = {}, faceCache = {}, bgCache = {};
 const loadImg = src => imgCache[src] || (imgCache[src] = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }));
 const pixelsOf = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
@@ -70,6 +72,26 @@ function bodyProfile(who) {                                             // per r
     return { L, R, top, armL, armR, legL, legR, torso, W, H };
   }));
 }
+function fromEdge(pass, W, H) {                                         // pixels the canvas edge reaches through pass pixels only
+  const seen = new Uint8Array(W * H), stack = new Int32Array(W * H); let n = 0;
+  const push = i => { if (pass[i] && !seen[i]) { seen[i] = 1; stack[n++] = i; } };
+  for (let i = 0; i < W; i++) { push(i); push((H - 1) * W + i); }
+  for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
+  while (n) { const i = stack[--n], xx = i % W; if (xx > 0) push(i - 1); if (xx < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < W * (H - 1)) push(i + W); }
+  return seen;
+}
+function backdropMask(src) {                                            // canvas, opaque over the flat backdrop around the figure
+  return bgCache[src] || (bgCache[src] = loadImg(src).then(im => {
+    const { data: d, width: W, height: H } = pixelsOf(im), n = W * H, corner = [0, W - 1, n - W, n - 1];
+    const ref = [0, 1, 2].map(k => corner.reduce((t, i) => t + d[i * 4 + k], 0) / 4), flat = new Uint8Array(n);
+    for (let i = 0, p = 0; i < n; i++, p += 4) flat[i] = Math.abs(d[p] - ref[0]) <= 12 && Math.abs(d[p + 1] - ref[1]) <= 12 && Math.abs(d[p + 2] - ref[2]) <= 12;
+    const bg = fromEdge(flat, W, H), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'), out = x.createImageData(W, H);
+    for (let i = 0; i < n; i++) if (bg[i]) out.data[i * 4 + 3] = 255;
+    x.putImageData(out, 0, 0);
+    return c;
+  }).catch(() => null));
+}
 function faceMask(who) {                                                // canvas, opaque over the lower half of the face (null without a mask file)
   return faceCache[who] || (faceCache[who] = loadImg(DATA + 'display/' + who + '_face.png').then(im => {
     const { data: d, width: W, height: H } = pixelsOf(im), green = new Uint8Array(W * H);
@@ -78,11 +100,7 @@ function faceMask(who) {                                                // canva
     if (y1 < 0) return null;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'), out = x.createImageData(W, H), mid = (y0 + y1) >> 1;
-    const outside = new Uint8Array(W * H), stack = new Int32Array(W * H); let n = 0;   // what the canvas edge reaches without crossing green
-    const push = i => { if (!green[i] && !outside[i]) { outside[i] = 1; stack[n++] = i; } };
-    for (let i = 0; i < W; i++) { push(i); push((H - 1) * W + i); }
-    for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
-    while (n) { const i = stack[--n], xx = i % W; if (xx > 0) push(i - 1); if (xx < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < W * (H - 1)) push(i + W); }
+    const outside = fromEdge(green.map(g => 1 - g), W, H);              // what the canvas edge reaches without crossing green
     for (let i = mid * W; i < (y1 + 1) * W; i++) if (!outside[i]) out.data[i * 4 + 3] = 255;   // the face and the holes inside it (eyes, lips, strands left unpainted)
     x.putImageData(out, 0, 0);
     return c;
@@ -156,7 +174,7 @@ function coverMask(j, who, body, limbs = '') {                          // canva
 // A layer drawn with the parts covered by the given garments cut away (or the plain picture while that is worked out).
 // One layer as it should finally look: the plain picture, or a canvas with the covered parts cut away. el._ready settles
 // once it is final (decoded, or cut and drawn), so the stage can show the outfit only when every layer is done.
-function coveredLayer(src, coverers, who, filter, body, clip) {   // coverers: jobs, 'face', or [job, limbs] pairs for the figure
+function coveredLayer(src, coverers, who, filter, body, clip) {   // coverers: jobs, 'face', 'backdrop', or [job, limbs] pairs
   const look = e => { if (filter) e.style.filter = filter; if (clip) e.style.clipPath = clip; return e; };
   if (!COVER_ON || !coverers.length) {
     const im = look(new Image()); im.alt = ''; im.src = src;
@@ -164,7 +182,7 @@ function coveredLayer(src, coverers, who, filter, body, clip) {   // coverers: j
     return im;
   }
   const c = look(document.createElement('canvas'));
-  c._ready = Promise.all([loadImg(src), ...coverers.map(j => j === 'face' ? faceMask(who) : Array.isArray(j) ? coverMask(j[0], who, true, j[1]) : coverMask(j, who, body))]).then(([layer, ...masks]) => {
+  c._ready = Promise.all([loadImg(src), ...coverers.map(j => j === 'face' ? faceMask(who) : j === 'backdrop' ? backdropMask(src) : Array.isArray(j) ? coverMask(j[0], who, true, j[1]) : coverMask(j, who, body))]).then(([layer, ...masks]) => {
     c.width = layer.naturalWidth; c.height = layer.naturalHeight;
     const x = c.getContext('2d'); x.drawImage(layer, 0, 0); x.globalCompositeOperation = 'destination-out';
     masks.forEach(mk => mk && x.drawImage(mk, 0, 0, c.width, c.height));

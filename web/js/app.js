@@ -4,20 +4,24 @@
 async function init() {
   // Everything the page needs to start, fetched together; which items are finished comes from out/manifest.json
   // (written by Codex's finishing step), so no layer is downloaded until it is worn.
-  const [csvText, catalog, slots, shopData, manifest, toneData] = await Promise.all([
+  const [csvText, hairText, catalog, hairCatalog, slots, shopData, manifest, toneData] = await Promise.all([
     fetch(DATA + 'jobs.csv', NOCACHE).then(r => r.text()),
+    fetch(DATA + 'hair_jobs.csv', NOCACHE).then(r => r.ok ? r.text() : '').catch(() => ''),
     fetch(ITEMS + 'catalog.json').then(r => r.json()),
+    fetch(HAIR + 'catalog.json').then(r => r.ok ? r.json() : []).catch(() => []),
     fetch('slots.json', NOCACHE).then(r => r.json()),
     fetch('shops.json', NOCACHE).then(r => r.ok ? r.json() : shops).catch(() => shops),
     fetch(DATA + 'out/manifest.json', NOCACHE).then(r => r.ok ? r.json() : { layers: {} }).catch(() => ({ layers: {} })),
     fetch(DATA + 'out/tone.json', NOCACHE).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   ]);
-  jobs = parseCSV(csvText); shops = shopData; tone = toneData;
-  const files = Object.fromEntries(catalog.map(r => [r.id, r.file]));
+  const hairJobs = hairText ? parseCSV(hairText) : [];
+  jobs = [...parseCSV(csvText), ...hairJobs]; shops = shopData; tone = toneData;
+  const files = Object.fromEntries(catalog.map(r => [r.id, ITEMS + r.file])), hairFiles = Object.fromEntries(hairCatalog.map(r => [r.id, HAIR + r.file]));
   for (const j of jobs) {
-    Object.assign(j, { slot: 'top', group: 'Tops', kind: '', excl: [] }, slots[j.item_id] || {});
-    j.render = files[j.item_id] ? ITEMS + files[j.item_id] : DATA + j.item;
-    j.shop = shops.items[j.item_id] || {};
+    const hair = j.category === 'Hair';   // hairstyles: their own slot and group, no shops
+    Object.assign(j, { slot: 'top', group: 'Tops', kind: '', excl: [] }, hair ? { slot: 'hair', group: 'Hair', kind: j.type === 'Hairstyle' ? 'Hairstyles' : j.type } : slots[j.item_id] || {});
+    j.render = (hair ? hairFiles : files)[j.item_id] || DATA + j.item;
+    j.shop = hair ? { acq: ['A hairstyle, not sold in shops'] } : shops.items[j.item_id] || {};
     Object.assign(j, splitName(j.name));
     const m = manifest.layers[j.layer];
     j.ready = !!m;
@@ -122,7 +126,7 @@ function render() {
   const wornJobs = WEAR_ORDER.map(k => jobs.find(j => j.job === worn[k])).filter(Boolean);
   $('wornlabel').innerHTML = wornJobs.length ? `Wearing<em>${wornJobs.length}</em>` : 'Wearing';
   const priced = wornJobs.filter(j => j.shop.price), sum = priced.reduce((t, j) => t + j.shop.price[0], 0);
-  $('total').innerHTML = wornJobs.length ? `${BAG}<span class="lbl">Shopping list</span>${priced.length ? `<b>${priced.some(j => j.shop.price.length > 1) ? 'from ' : ''}${money(sum)}</b>` : ''}${CHEV}` : '';
+  $('total').innerHTML = wornJobs.some(j => j.slot !== 'hair') ? `${BAG}<span class="lbl">Shopping list</span>${priced.length ? `<b>${priced.some(j => j.shop.price.length > 1) ? 'from ' : ''}${money(sum)}</b>` : ''}${CHEV}` : '';
   $('total').title = `Shopping list for ${Name(who)}'s outfit`;
   const nAll = countWorn('jason') + countWorn('lucia');
   $('listbtn').disabled = !nAll; $('listbtn').querySelector('.n').textContent = nAll || '';

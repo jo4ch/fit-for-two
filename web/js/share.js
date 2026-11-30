@@ -59,7 +59,7 @@ async function stagePicture(withFooter = true) {
     x.fillStyle = '#121317'; x.fillRect(0, H, c.width, foot);
     x.textBaseline = 'middle'; x.font = '800 44px ui-sans-serif, system-ui, sans-serif'; x.fillStyle = '#eef0f3';
     x.fillText('Fit for', 40, H + foot / 2); const w1 = x.measureText('Fit for ').width; x.fillStyle = '#ff4fa3'; x.fillText('Two', 40 + w1, H + foot / 2);
-    const lines = figs.map(f => f.dataset.who).map(w => { const items = Object.values(state.worn[w]).map(id => jobs.find(j => j.job === id)).filter(Boolean);
+    const lines = figs.map(f => f.dataset.who).map(w => { const items = Object.entries(state.worn[w]).filter(([s]) => s !== 'hair').map(([, id]) => jobs.find(j => j.job === id)).filter(Boolean);
       const cost = items.reduce((a, j) => a + (j.shop.price ? j.shop.price[0] : 0), 0); return [Name(w), items.length, cost]; });
     x.textAlign = 'right'; x.font = '600 30px ui-sans-serif, system-ui, sans-serif';
     lines.forEach(([n, k, cost], i) => { x.fillStyle = '#c3c7ce'; x.fillText(`${n}: ${k} item${k === 1 ? '' : 's'}, ${money(cost)}`, c.width - 40, H + 48 + i * 40); });
