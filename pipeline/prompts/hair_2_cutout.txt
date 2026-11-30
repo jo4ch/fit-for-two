@@ -1,0 +1,23 @@
+Use your image generation tool for this. Generate a new image with the image model.
+
+Image 1: a person on a flat mid grey backdrop, with a hairstyle.
+Image 2: the same person before, with a very short buzz cut. It is a reference for what to take away.
+
+Make image 1 again with only the hairstyle left, on a transparent background, in exactly the same place. The result will be laid over image 2, so it must line up with image 1 exactly.
+
+Take away:
+- the grey backdrop;
+- the whole person: face, ears, skin, neck, body and underwear, with any shadow on them;
+- the very short buzz-cut hair that image 2 already has, wherever it shows in image 1 (for example shaved sides or a shaved nape).
+
+Keep:
+- all of the hairstyle: every part of the hair that is longer or fuller than in image 2. Every strand, curl, braid, twist, bun, ponytail, loose end and flyaway, wherever it is: on the head, over the forehead, beside the face, over the ears, on the neck, shoulders, chest or back;
+- anything worn in the hair, such as a headband, scarf, clip, pin or hair tie.
+
+Gaps stay open. Between strands, curls and braids, and wherever the face, ears, neck or shoulders show through the hair, the result is empty. Whatever the head or body hides in image 1 stays hidden: do not draw hair behind the head or the neck, and do not draw the inside or underside of the hair.
+
+What is kept comes back exactly as it is in image 1: the same canvas (portrait 1024 x 1536) and framing, the same position, size and outline, the same colours, brightness and fine detail of every strand. Keep the ends of strands and the flyaways as fine as they are: do not trim them, fill them in, smooth the hair into one solid shape or give it an outline. Do not crop, shift, redraw, clean up, lighten or re-light anything.
+
+Background: transparent. Never draw a checkerboard to show transparency. Only if transparency is impossible, use one completely flat colour that appears nowhere in what is kept.
+
+Output one image.

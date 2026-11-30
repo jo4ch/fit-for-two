@@ -1,0 +1,15 @@
+Use your image generation tool for this. This is a precise edit of the attached image, not a new picture.
+
+Change exactly one thing: the hair. Every other pixel must come back identical, as if the image had not been touched.
+
+The hair is clipped to an even, very short buzz cut, about 3 millimetres long all over the head, lying close to the scalp and following the shape of the skull. It keeps its colour: the short hair is the same colour as the hair is now. The hairline stays where it is at the forehead, the temples and around the ears. Nothing rises or hangs beyond the skull: no ponytail, bun, curls, loose strands or flyaways, and none on the face, ears, neck or shoulders. Where the hair covered the ears, neck or shoulders, they show as they naturally are.
+
+Keep all of this exactly the same:
+- The canvas: portrait 1024 x 1536, the same framing. Nothing moves, nothing is cropped, zoomed, rotated or re-centred.
+- The head: the same position, size, tilt and angle, to the pixel. It still faces straight ahead.
+- The face: unchanged in every detail: the same expression, eyes, eyebrows, nose, lips, jaw, ears, skin texture and shading. Do not redraw, retouch, beautify or "improve" it.
+- The body, the skin and the underwear, exactly as they are.
+- The light: the same direction, brightness, contrast and colour. Do not lighten the picture at all: the skin keeps its exact tone and brightness, not one shade lighter.
+- The backdrop: the same flat mid grey, exactly as dark as in the attached image, with no floor, no shadow, no gradient and no vignette.
+
+If something other than the hair would change, leave it as it is. Output one image.

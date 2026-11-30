@@ -13,3 +13,8 @@ The originals in display/ (jason.png, lucia.png) stay as they are: they are what
 pipeline/display/jason_face.png. Same with lucia.png -> pipeline/display/lucia_face.png (one chat per figure).
 The builder never shows these: it only reads where the green is, so a hood or collar never covers the face.
 Claude checks that each lines up with the original before the builder uses it.
+
+2026-11-30, short-hair bases for the hair test: attach jason.png, paste the text of PROMPT_buzz_base.txt, and save the
+result as pipeline/display/jason_buzz.png. Same with lucia.png -> pipeline/display/lucia_buzz.png (one chat per figure).
+Hairstyles are put on these and the builder shows them under a hairstyle, so no old hair shows under a shorter style.
+Claude checks that each lines up with the original.

@@ -4,7 +4,7 @@ Rewritten 2026-11-29 after the project was cleaned up around the method we are k
 
 ## What this is
 
-A free fan web app for building outfits for Jason and Lucia, shown on the characters. Each clothing item becomes one transparent 1024×1536 PNG layer that sits exactly on the character; the builder stacks layers. Clothing and accessories only (no hair, makeup, tattoos).
+A free fan web app for building outfits for Jason and Lucia, shown on the characters. Each clothing item becomes one transparent 1024×1536 PNG layer that sits exactly on the character; the builder stacks layers. Clothing and accessories, with hairstyles being tested (D47); no makeup or tattoos.
 
 ## The method (the "figure route")
 
@@ -33,7 +33,8 @@ How the owner likes to work: short, direct answers; show pictures; measure befor
 
 ## State right now (2026-11-30)
 
-- **Jobs:** 402 in `pipeline/jobs.csv`; 187 layers done. The first curated round (D45) finished overnight on 2026-11-30 without reaching the image limit (103 layers in 85 minutes; 4 empty cut-outs and a bracelet worn as a headband were set aside, 2 cut-outs refused). **Queued: the 6 cut-outs (231, 259, 263, 269, 273, 302), the bracelet (328), then the second curated round of 204 picks (329-532 and 4 parked jobs)**, all with the new item kind line in the prompts (D46); the redos come first and are its test. 109 random batch 3 jobs wait in `pipeline/jobs_later.csv`. Next run: the normal paste in `START_HERE.txt`, in a NEW Codex chat; Codex stops at the image limit.
+- **Jobs:** 402 in `pipeline/jobs.csv`; 187 layers done. The first curated round (D45) finished overnight on 2026-11-30 without reaching the image limit (103 layers in 85 minutes; 4 empty cut-outs and a bracelet worn as a headband were set aside, 2 cut-outs refused). **Queued: the 6 cut-outs (231, 259, 263, 269, 273, 302), the bracelet (328), then the second curated round of 204 picks (329-532 and 4 parked jobs)**, all with the new item kind line in the prompts (D46); the redos come first and are its test. 109 random batch 3 jobs wait in `pipeline/jobs_later.csv`.
+- **Hair test (D47):** 12 hairstyles queued in `pipeline/hair_jobs.csv` (H1-H12, half of them hard). Waiting on the owner's short-hair bases `display/<who>_buzz.png` (ChatGPT, `for_chatgpt/PROMPT_buzz_base.txt`), then the HAIR TEST paste in `START_HERE.txt`. No hair slot in the builder yet. Next run: the normal paste in `START_HERE.txt`, in a NEW Codex chat; Codex stops at the image limit.
 - **Works:** tops, layers, jackets, dresses, bottoms, hats, sunglasses, chains; footwear keeps its feet and the builder hides the figure's feet under it; heels work.
 - **Known and accepted:** Lucia's bandeau shows in very deep necklines (halterneck, scoop neck), except the 08 dress whose layer hides it; Jason's left shoulder shows a thin strip beside some tops in the previews (the builder cuts it, checked 2026-11-30); a sliver of backdrop between the Camnut hoodie's hood lining and Jason's neck; kept foot skin is lighter than the figure (matched on screen by `tone.json`); grey items on the grey backdrop are untested at scale; clear materials (acrylic) unsolved.
 
@@ -45,7 +46,7 @@ Features: Jason and Lucia side by side at real heights (6'1", 5'3") or one at a 
 
 ## Next
 
-1. Run the queue (normal paste in `START_HERE.txt`). Check the 7 redos first: they show whether the kind line (D46) helps; then the round 2 previews. Later, add `jobs_later.csv` back (check its types first: some are shop labels). Open: an approach for Lucia's open blazers and swimwear.
+1. Run the queue (normal paste in `START_HERE.txt`). Check the 7 redos first: they show whether the kind line (D46) helps; then the round 2 previews. Later, add `jobs_later.csv` back (check its types first: some are shop labels). Hair: check the bases line up with the display figures, run the hair test, judge it; if it holds, add a hair slot to the builder. Open: an approach for Lucia's open blazers and swimwear.
 2. Bulk run: a script that builds `jobs.csv` and `items/` for the whole catalogue from `assets/items/catalog.json`, in batches, with a refused list and resuming.
 3. Builder: loading placeholders and paging for the full catalogue once thousands of layers exist.
 4. Open questions: how much of the Plus/Codex allowance a batch uses (ask the owner); one generation instead of two (D16) to halve cost.
@@ -55,8 +56,8 @@ Features: Jason and Lucia side by side at real heights (6'1", 5'3") or one at a 
 - `pipeline/`: the layer factory (Codex folder): `AGENTS.md`, `START_HERE.txt`, `jobs.csv`, `prompts/`, `figures/` (striped), `display/` (normal), `items/`, `tools/` (`jobs.py` also writes each job's prompts to `work/JOB/`, `preview.py`, `sheet.py`, `manifest.py`), `work/`, `out/`, `previews/`, `compare/` (comparison pictures referenced in the spec), `for_chatgpt/` (figures and prompts the owner uses in ChatGPT), own `.venv`.
 - `web/`: the builder (`index.html`, `css/app.css`, `js/*.js`, generated `slots.json` and `shops.json`).
 - `docs/`: this file, `spec.md`, `how-it-works.md`, `images/` (README screenshots), `research/`.
-- `assets/items/`: 4,215 item renders (512 px WebP) and `catalog.json`/`.csv`. `assets/map/leonida-v1/`: map tiles z0-7 (from the owner's zips; `info.json` describes the coordinate square, written for the z0-5 zip). `assets/figures/`: the owner's full-size base figures and the prompt that made them. `assets/shop-icons/`: the owner's shop map pins, one per shop type. `assets/source/`: the owner's original files (`gtafits-clothing-data.json`, the image and tile zips).
-- `scripts/`: `classify_items.py`, `build_shops.py`, `add_jobs.py` (picks a varied batch and writes its jobs and item pictures), `curated_jobs.py` (queues the curated wardrobe in priority order), `organise_items.py` (one-off, built `assets/items/`), `screenshots.py` (README screenshots, headless Chromium). Run with `.venv/bin/python`.
+- `assets/items/`: 4,215 item renders (512 px WebP) and `catalog.json`/`.csv`. `assets/hair/`: 348 hair pictures (256 px WebP) and `catalog.json`. `assets/map/leonida-v1/`: map tiles z0-7 (from the owner's zips; `info.json` describes the coordinate square, written for the z0-5 zip). `assets/figures/`: the owner's full-size base figures and the prompt that made them. `assets/shop-icons/`: the owner's shop map pins, one per shop type. `assets/source/`: the owner's original files (`gtafits-clothing-data.json`, the image and tile zips).
+- `scripts/`: `classify_items.py`, `build_shops.py`, `add_jobs.py` (picks a varied batch and writes its jobs and item pictures), `curated_jobs.py` (queues the curated wardrobe in priority order), `organise_hair.py` (one-off, built `assets/hair/`), `hair_jobs.py` (queues hairstyle jobs in `pipeline/hair_jobs.csv`), `organise_items.py` (one-off, built `assets/items/`), `screenshots.py` (README screenshots, headless Chromium). Run with `.venv/bin/python`.
 - `_archive/`: everything superseded, at the same relative paths it used to have: `_archive/codex_run/` (the mannequin route, spec §28-§32), `_archive/prototype/` (earlier experiments), `_archive/tools/` (earlier scripts), `_archive/root/` (loose early test pictures), and the previous `HANDOFF`/`CLAUDE.md`. A path like `codex_run/_run1/` in the spec is now `_archive/codex_run/_run1/`. Old names: `codex_figure_test/` is now `pipeline/`, `prototype/poc/` is now `web/`, `tools/` at the root is now `scripts/`.
 - Git: `assets/`, the pipeline's working folders, generated JSON and `_archive/` stay local (see `.gitignore`); the repo holds code, prompts, docs and screenshots.
 - `.env`: keys; never print or commit it.

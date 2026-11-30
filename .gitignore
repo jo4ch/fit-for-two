@@ -21,6 +21,7 @@ web/shops.json
 pipeline/.venv/
 pipeline/jobs.csv
 pipeline/jobs_later.csv
+pipeline/hair_jobs.csv
 pipeline/refused.txt
 pipeline/figures/
 pipeline/display/

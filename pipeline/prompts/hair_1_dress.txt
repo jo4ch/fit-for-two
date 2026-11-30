@@ -1,0 +1,26 @@
+Use your image generation tool for this. Generate a new image with the image model.
+Do not write or run code. Do not use Python, the data analysis tool, or any script. Do not crop, cut out, paste, warp or resize either image.
+
+Image 1 is a fixed template: a person with a very short buzz cut, standing on a flat mid grey backdrop, facing straight ahead.
+Image 2 is a reference picture of one hairstyle, shown on a plain grey display head that is turned three-quarters, on a white background.
+
+Generate image 1 again with one change: the person now has the hairstyle from image 2.
+
+The person and backdrop must come back exactly as they are in image 1:
+- Same canvas, portrait 1024 x 1536, same framing. Nothing cropped, shifted, zoomed or re-centred.
+- The head keeps its exact position, size, tilt and outline, and it still faces straight ahead. Do not turn it to match image 2.
+- The face, ears, neck, body, skin and underwear stay exactly as in image 1. Do not change the face or its expression.
+- The backdrop stays the same flat mid grey, with no floor and no shadows.
+- The light stays exactly as in image 1: the same brightness, exposure, contrast and colour everywhere. The hair is lit by the same light as the person.
+
+The hairstyle, on that unchanged head:
+- Only the hair, and anything worn in it, comes from image 2. The display head, its grey colour, its face and its three-quarter angle are not part of it.
+- Show the hairstyle as it looks from straight in front on this head. Work out from image 2 where the parting, fringe, volume and lengths fall when seen from the front. A bun, knot or ponytail at the back of the head shows only where it rises above or beside the head.
+- Size: it is the real size of that hairstyle on this head. Each length reaches the same point as in image 2 (eyebrows, cheekbones, jaw, chin, shoulders, chest or below), and the volume around the head is the same. Do not shrink, flatten or tidy it.
+- Cut and shape: the same length, layers, volume, parting and fringe; the same sections tied up (buns, ponytails, knots, braids) in the same places on the head; hair that falls in front of the shoulders, behind them or is tucked behind the ears does the same here. Shaved, faded or undercut parts are shaved the same way and show the very short hair of image 1.
+- Texture: the same straight, wavy, curly or coiled texture. Braids, twists and locks keep their size, number and pattern. Loose strands, baby hair and flyaways are kept where image 2 has them.
+- Colour: the person's own natural hair colour, the colour of the short hair in image 1. Only if the hair in image 2 is clearly dyed (blonde, platinum, pastel or bright colours, highlights or ombre) copy those colours and where they sit.
+- Anything worn in the hair in image 2 (a headband, scarf, clip, pin or hair tie) is worn the same way, with the same colours and pattern.
+- The hairline at the forehead, temples and around the ears is the person's own hairline from image 1, unless the hairstyle covers it with a fringe or shaves it. Hair covers the face only where it falls over it in image 2.
+
+Change nothing else and add nothing else. Output one image.

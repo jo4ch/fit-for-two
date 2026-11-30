@@ -5,3 +5,7 @@ Start a new Codex chat for each run so it reads AGENTS.md again.
 NORMAL RUN. In a NEW Codex chat, paste:
 
    Do the rest of the jobs, then run .venv/bin/python tools/sheet.py. If a job already has work/JOB/1_worn.png, keep it and do steps 2 and 3 only.
+
+HAIR TEST. Only after display/jason_buzz.png and display/lucia_buzz.png exist (for_chatgpt/README.txt). In a NEW Codex chat, paste:
+
+   Do the hair jobs in hair_jobs.csv, then stop. Do not do the jobs in jobs.csv.

@@ -18,3 +18,4 @@ Notes:
 - If the image tool says the usage limit has been reached, stop the run there: do not try the remaining jobs or add them to `refused.txt`.
 - Skip jobs that already have a file at their `layer` path.
 - Use `.venv/bin/python` for the scripts. Do not change the scripts or install anything.
+- `hair_jobs.csv` holds hairstyle jobs (H1, H2 and so on). Do them only when asked to; they work exactly the same way, with the same three steps and tools. If a hair job's `figure` file does not exist yet, stop and say so.
