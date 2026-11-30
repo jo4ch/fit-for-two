@@ -20,6 +20,7 @@ web/shops.json
 # Pipeline inputs and outputs (images and per-run files)
 pipeline/.venv/
 pipeline/jobs.csv
+pipeline/jobs_later.csv
 pipeline/refused.txt
 pipeline/figures/
 pipeline/display/

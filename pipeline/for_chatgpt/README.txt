@@ -8,3 +8,8 @@ Only the underwear may change. Claude checks that each copy lines up with the or
 The originals in display/ (jason.png, lucia.png) stay as they are: they are what the builder shows. Done 2026-11-29.
 
 2026-11-29: Jason's copy came out 12 levels lighter than the original. Remake only Jason's, from jason.png here, with the updated prompt, and save it over pipeline/figures/jason.png (the old one is in _spare/jason_striped_v1.png). Claude measures it.
+
+2026-11-30, face masks: attach jason.png, paste the text of PROMPT_face_mask.txt, and save the result as
+pipeline/display/jason_face.png. Same with lucia.png -> pipeline/display/lucia_face.png (one chat per figure).
+The builder never shows these: it only reads where the green is, so a hood or collar never covers the face.
+Claude checks that each lines up with the original before the builder uses it.

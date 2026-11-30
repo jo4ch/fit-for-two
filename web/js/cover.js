@@ -14,15 +14,20 @@
 //   Bottoms, one-pieces and outfits do the same for the hips (the body run from the waistband to the crotch, at 85%).
 // - Hair: with a cap, hat or beanie on, the figure's hair above the hat and beside its crown, down to its band or brim,
 //   is hidden, so a hat that sits down on the head (the dressing prompt asks for that) does not show the hair it presses.
+// - Face: tops, layers, jackets, one-pieces, outfits and chains never draw over the lower half of the face (nose down:
+//   cheeks, jaw, chin), so a hood or collar made on a head drawn a little lower stays behind the jaw. The face comes from
+//   display/<who>_face.png, the figure with its face painted flat green in ChatGPT (never shown). The upper half is left
+//   alone so a cap that comes with an outfit keeps its brim.
 // Arms, legs and the body's sides come from the display figure, backdrop keyed: below the armpits the arms stand apart,
 // above them the body's side is carried up; the crotch is the first row with a gap right at the centre line, and below it
 // the legs are the runs either side of that line.
 const COVERS = { outer: ['layer', 'top', 'onepiece', 'outfit', 'wrist'], layer: ['top', 'onepiece', 'wrist'], top: ['wrist'], onepiece: ['wrist'], outfit: ['wrist'] };   // what a garment in this slot covers (a long sleeve covers a watch)
 const LIMBS = { top: 'arm', layer: 'arm', outer: 'arm', onepiece: 'arm leg', outfit: 'arm leg', bottom: 'leg' };   // what each slot can cover on the figure
 const COVERS_HAIR = j => ['Caps', 'Hats', 'Beanies'].includes(j.kind) && !/\bvisor\b|headband/i.test(j.name);   // headwear the hair goes up inside (not visors, headbands, scarves)
+const UNDER_FACE = ['top', 'layer', 'outer', 'onepiece', 'outfit', 'neck'];   // slots that stay behind the face
 const BODY_CX = { jason: 516, lucia: 512 };                              // body centre line in the 1024 px canvas (measured)
 const COVER_ON = new URLSearchParams(location.search).get('cover') !== '0';   // ?cover=0 shows layers uncut, to compare
-const imgCache = {}, coverCache = {}, profCache = {};
+const imgCache = {}, coverCache = {}, profCache = {}, faceCache = {};
 const loadImg = src => imgCache[src] || (imgCache[src] = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }));
 const pixelsOf = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
@@ -64,6 +69,24 @@ function bodyProfile(who) {                                             // per r
     else top = H;
     return { L, R, top, armL, armR, legL, legR, torso, W, H };
   }));
+}
+function faceMask(who) {                                                // canvas, opaque over the lower half of the face (null without a mask file)
+  return faceCache[who] || (faceCache[who] = loadImg(DATA + 'display/' + who + '_face.png').then(im => {
+    const { data: d, width: W, height: H } = pixelsOf(im), green = new Uint8Array(W * H);
+    let y0 = H, y1 = -1;
+    for (let i = 0, p = 0; i < W * H; i++, p += 4) if (d[p + 1] - Math.max(d[p], d[p + 2]) > 100) { green[i] = 1; const y = (i / W) | 0; if (y < y0) y0 = y; y1 = y; }
+    if (y1 < 0) return null;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'), out = x.createImageData(W, H), mid = (y0 + y1) >> 1;
+    const outside = new Uint8Array(W * H), stack = new Int32Array(W * H); let n = 0;   // what the canvas edge reaches without crossing green
+    const push = i => { if (!green[i] && !outside[i]) { outside[i] = 1; stack[n++] = i; } };
+    for (let i = 0; i < W; i++) { push(i); push((H - 1) * W + i); }
+    for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
+    while (n) { const i = stack[--n], xx = i % W; if (xx > 0) push(i - 1); if (xx < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < W * (H - 1)) push(i + W); }
+    for (let i = mid * W; i < (y1 + 1) * W; i++) if (!outside[i]) out.data[i * 4 + 3] = 255;   // the face and the holes inside it (eyes, lips, strands left unpainted)
+    x.putImageData(out, 0, 0);
+    return c;
+  }).catch(() => null));
 }
 function coverMask(j, who, body, limbs = '') {                          // canvas, opaque where what lies under garment j is hidden
   const key = who + ':' + j.job + (body ? ':figure:' + limbs : '');
@@ -133,7 +156,7 @@ function coverMask(j, who, body, limbs = '') {                          // canva
 // A layer drawn with the parts covered by the given garments cut away (or the plain picture while that is worked out).
 // One layer as it should finally look: the plain picture, or a canvas with the covered parts cut away. el._ready settles
 // once it is final (decoded, or cut and drawn), so the stage can show the outfit only when every layer is done.
-function coveredLayer(src, coverers, who, filter, body, clip) {   // coverers: jobs, or [job, limbs] pairs for the figure
+function coveredLayer(src, coverers, who, filter, body, clip) {   // coverers: jobs, 'face', or [job, limbs] pairs for the figure
   const look = e => { if (filter) e.style.filter = filter; if (clip) e.style.clipPath = clip; return e; };
   if (!COVER_ON || !coverers.length) {
     const im = look(new Image()); im.alt = ''; im.src = src;
@@ -141,10 +164,10 @@ function coveredLayer(src, coverers, who, filter, body, clip) {   // coverers: j
     return im;
   }
   const c = look(document.createElement('canvas'));
-  c._ready = Promise.all([loadImg(src), ...coverers.map(j => Array.isArray(j) ? coverMask(j[0], who, true, j[1]) : coverMask(j, who, body))]).then(([layer, ...masks]) => {
+  c._ready = Promise.all([loadImg(src), ...coverers.map(j => j === 'face' ? faceMask(who) : Array.isArray(j) ? coverMask(j[0], who, true, j[1]) : coverMask(j, who, body))]).then(([layer, ...masks]) => {
     c.width = layer.naturalWidth; c.height = layer.naturalHeight;
     const x = c.getContext('2d'); x.drawImage(layer, 0, 0); x.globalCompositeOperation = 'destination-out';
-    masks.forEach(mk => x.drawImage(mk, 0, 0, c.width, c.height));
+    masks.forEach(mk => mk && x.drawImage(mk, 0, 0, c.width, c.height));
   }).catch(() => {});
   return c;
 }

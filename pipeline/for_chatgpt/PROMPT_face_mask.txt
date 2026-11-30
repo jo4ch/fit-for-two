@@ -1,0 +1,12 @@
+Use your image generation tool for this. This is a precise edit of the attached image, not a new picture.
+
+Change exactly one thing: paint the face in one flat colour. Every other pixel must come back identical, as if the image had not been touched.
+
+Paint the face, both ears, the jaw and the chin in one flat, solid pure green (#00FF00), with no shading, no texture and no outline, right up to their exact edges. The green follows the real jawline and stops under the chin: the neck is not painted. The eyes, eyebrows, nose and lips are part of the face, so they are green too. The hair stays exactly as it is, including any strands in front of the face.
+
+Keep all of this exactly the same:
+- The canvas: portrait 1024 x 1536, the same framing. Nothing moves, nothing is cropped, zoomed, rotated or re-centred.
+- The head: the same position, size, tilt and outline, to the pixel. The jaw and chin stay exactly where they are.
+- The body, the hair, the light and the flat grey backdrop, exactly as they are.
+
+If something other than the colour of the face would change, leave it as it is. Output one image.

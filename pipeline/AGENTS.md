@@ -15,5 +15,6 @@ Notes:
 - Make each picture once. Do not redo a step or make extra versions to improve a result, even if it looks wrong: the owner checks the previews and decides what to redo.
 - Steps 1 and 2 are both done with the image generation tool. Do not cut the clothing out of `1_worn.png` with code: the image model does the removing, and code is only for turning its flat background colour into transparency. Save pictures at whatever size the tool returns.
 - If the image tool will not make a picture after two tries, add the job number and its message to `refused.txt` and move on.
+- If the image tool says the usage limit has been reached, stop the run there: do not try the remaining jobs or add them to `refused.txt`.
 - Skip jobs that already have a file at their `layer` path.
 - Use `.venv/bin/python` for the scripts. Do not change the scripts or install anything.

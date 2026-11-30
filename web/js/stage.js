@@ -14,6 +14,7 @@ function figureBox(who, crop) {
   for (const s of DRAW) {
     const j = jobs.find(j => j.job === worn[s]); if (!j) continue;
     const coverers = Object.keys(COVERS).filter(c => COVERS[c].includes(s) && worn[c]).map(c => jobs.find(o => o.job === worn[c])).filter(Boolean);
+    if (UNDER_FACE.includes(s)) coverers.push('face');                  // the face stays in front of hoods and collars
     const layer = coveredLayer(layerSrc(j), coverers, who, layerFilter(j, s)); layer.dataset.job = j.job; body.append(layer);
   }
   box.dataset.who = who;
